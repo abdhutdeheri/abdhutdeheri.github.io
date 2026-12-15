@@ -1,617 +1,1951 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dr. Abdhut Deheri | Assistant Professor of Economics, CURAJ</title>
-  <meta name="description" content="Academic website of Dr. Abdhut Deheri, Assistant Professor of Economics, Department of Economics, School of Social Sciences, Central University of Rajasthan (CURAJ)." />
+  <title>Dr. Abdhut Deheri | Assistant Professor of Economics, Central University of Rajasthan</title>
+  <meta name="description" content="Official academic website of Dr. Abdhut Deheri, Assistant Professor of Economics, Department of Economics, School of Social Sciences, Central University of Rajasthan (CURAJ)." />
 
-  <!-- Google Fonts: Newsreader (Editorial Serif), Plus Jakarta Sans (Clean Sans), JetBrains Mono (IDs/Years/BibTeX) -->
+  <!-- Google Fonts with reliable system serif & sans-serif fallbacks -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Newsreader"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          },
-          colors: {
-            alabaster: '#FBFBF9',
-            navy: {
-              DEFAULT: '#102A43',
-              light: '#1B3A52',
-              muted: '#334E68',
-            },
-            amberaccent: {
-              DEFAULT: '#B45309',
-              light: '#D97706',
-              soft: '#FEF3C7',
-            },
-          },
-        },
-      },
-    };
-  </script>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & THEME VARIABLES (LIGHT DEFAULT + DARK MODE)
+       ========================================================================= */
+    :root {
+      --bg-page: #FBFBF9;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F4F4F0;
+      --bg-header: rgba(251, 251, 249, 0.94);
+      --text-primary: #102A43;
+      --text-body: #1E293B;
+      --text-muted: #475569;
+      --accent-navy: #102A43;
+      --accent-navy-hover: #1E3A5F;
+      --accent-amber: #B45309;
+      --accent-amber-bg: #FEF3C7;
+      --accent-amber-border: rgba(180, 83, 9, 0.25);
+      --badge-green-bg: #ECFDF5;
+      --badge-green-text: #047857;
+      --badge-green-border: #A7F3D0;
+      --border-color: #E2E8F0;
+      --shadow-sm: 0 1px 3px rgba(16, 42, 67, 0.05), 0 1px 2px rgba(16, 42, 67, 0.03);
+      --shadow-md: 0 8px 24px -4px rgba(16, 42, 67, 0.08);
+      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
 
-  <!-- Prevent flash of incorrect theme on initial load -->
-  <script>
-    (function () {
-      try {
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme === 'dark') {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-      } catch (e) {
-        // Ignore storage errors in restricted environments
+    [data-theme="dark"] {
+      --bg-page: #0B1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1E293B;
+      --bg-header: rgba(11, 17, 32, 0.94);
+      --text-primary: #F8FAFC;
+      --text-body: #E2E8F0;
+      --text-muted: #94A3B8;
+      --accent-navy: #38BDF8;
+      --accent-navy-hover: #7DD3FC;
+      --accent-amber: #F59E0B;
+      --accent-amber-bg: rgba(245, 158, 11, 0.14);
+      --accent-amber-border: rgba(245, 158, 11, 0.3);
+      --badge-green-bg: rgba(16, 185, 129, 0.15);
+      --badge-green-text: #6EE7B7;
+      --badge-green-border: rgba(16, 185, 129, 0.3);
+      --border-color: #1E293B;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+    }
+
+    /* =========================================================================
+       2. BASE RESET & TYPOGRAPHY
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul, ol {
+      list-style: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    /* =========================================================================
+       3. LAYOUT & STICKY NAVIGATION BAR
+       ========================================================================= */
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-header);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+      gap: 1rem;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 0.35rem 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+      border-bottom-color: var(--accent-amber);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent-amber);
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 0.75rem 1.25rem 1.25rem;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-body);
+    }
+
+    .mobile-drawer a:hover {
+      background-color: var(--bg-subtle);
+      color: var(--accent-amber);
+    }
+
+    /* =========================================================================
+       4. SECTIONS & TYPOGRAPHIC HEADERS
+       ========================================================================= */
+    main {
+      padding-top: 2.5rem;
+      padding-bottom: 4rem;
+    }
+
+    section {
+      margin-bottom: 4.5rem;
+      scroll-margin-top: 86px;
+    }
+
+    .section-header {
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-amber);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent-amber-border);
+    }
+
+    /* =========================================================================
+       5. HERO & ABOUT SECTION
+       ========================================================================= */
+    .hero-card {
+      padding: 2.25rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    .portrait-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .portrait-frame {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--accent-amber-border);
+      background-color: #102A43;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .portrait-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: #FDE68A;
+      letter-spacing: 0.05em;
+      background: linear-gradient(135deg, #102A43 0%, #1E3A5F 100%);
+    }
+
+    .stat-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      width: 100%;
+    }
+
+    .stat-pill {
+      display: block;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.42rem 0.65rem;
+      border-radius: 999px;
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 2.45rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+
+    .hero-designation {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    .hero-quote {
+      margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      border-left: 3px solid var(--accent-amber);
+      background-color: var(--bg-subtle);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.02rem;
+      color: var(--text-body);
+    }
+
+    .profile-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.35rem;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    .pill-btn-primary {
+      background-color: #102A43;
+      color: #FFFFFF;
+      border-color: #102A43;
+    }
+
+    [data-theme="dark"] .pill-btn-primary {
+      background-color: #F59E0B;
+      color: #0B1120;
+      border-color: #F59E0B;
+    }
+
+    .pill-btn-primary:hover {
+      opacity: 0.92;
+      color: #FFFFFF;
+    }
+
+    [data-theme="dark"] .pill-btn-primary:hover {
+      color: #0B1120;
+    }
+
+    .interests-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-top: 1.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .interest-box h3 {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-amber);
+      margin-bottom: 0.45rem;
+    }
+
+    .interest-box p {
+      font-size: 0.9rem;
+      color: var(--text-body);
+    }
+
+    /* =========================================================================
+       6. TWO-COLUMN GRIDS, TIMELINES & LISTS
+       ========================================================================= */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .subcard-title {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 1.15rem;
+    }
+
+    .timeline {
+      border-left: 2px solid var(--border-color);
+      margin-left: 0.45rem;
+      padding-left: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.72rem;
+      top: 0.35rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--accent-amber);
+      box-shadow: 0 0 0 4px var(--bg-surface);
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent-amber);
+    }
+
+    .timeline-role {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 0.15rem;
+    }
+
+    .timeline-org {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-body);
+    }
+
+    .timeline-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .honours-card {
+      margin-top: 1.5rem;
+    }
+
+    .honours-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .honour-item {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      font-size: 0.87rem;
+      color: var(--text-body);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    .honour-dot {
+      color: var(--accent-amber);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    /* =========================================================================
+       7. PUBLICATIONS SECTION (FILTERABLE & SEARCHABLE)
+       ========================================================================= */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .search-input {
+      flex: 1 1 280px;
+      padding: 0.62rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-body);
+      font-size: 0.88rem;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-amber);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .filter-btn {
+      padding: 0.48rem 0.85rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-amber);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background-color: #102A43;
+      color: #FFFFFF;
+      border-color: #102A43;
+    }
+
+    [data-theme="dark"] .filter-btn.active {
+      background-color: #F59E0B;
+      color: #0B1120;
+      border-color: #F59E0B;
+    }
+
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .pub-card {
+      display: flex;
+      gap: 1.15rem;
+      align-items: flex-start;
+    }
+
+    .pub-year-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-sm);
+      background-color: #102A43;
+      color: #FFFFFF;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    [data-theme="dark"] .pub-year-badge {
+      background-color: var(--bg-subtle);
+      color: #F59E0B;
+      border: 1px solid var(--border-color);
+    }
+
+    .pub-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pub-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .pub-authors {
+      font-size: 0.88rem;
+      color: var(--text-body);
+      margin-top: 0.3rem;
+    }
+
+    .pub-journal {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .pub-journal em {
+      color: var(--text-primary);
+      font-style: italic;
+    }
+
+    .pub-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .index-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+    }
+
+    .index-badge.highlight {
+      background-color: var(--accent-amber-bg);
+      color: var(--accent-amber);
+      border-color: var(--accent-amber-border);
+    }
+
+    .pub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.36rem 0.72rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .action-btn:hover {
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    .hidden-item {
+      display: none !important;
+    }
+
+    .empty-notice {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+    }
+
+    .empty-notice.visible {
+      display: block;
+    }
+
+    /* =========================================================================
+       8. PHD SCHOLARS SECTION (2x2 GRID)
+       ========================================================================= */
+    .scholars-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .scholar-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .scholar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .scholar-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .status-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background-color: var(--badge-green-bg);
+      color: var(--badge-green-text);
+      border: 1px solid var(--badge-green-border);
+    }
+
+    .scholar-name {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .scholar-dept {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .scholar-focus {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.88rem;
+      color: var(--text-body);
+    }
+
+    .scholar-focus span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-amber);
+      margin-bottom: 0.2rem;
+    }
+
+    .prospective-box {
+      margin-top: 1.5rem;
+      padding: 1.35rem 1.5rem;
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .prospective-box p {
+      flex: 1 1 480px;
+      font-size: 0.88rem;
+      color: var(--text-body);
+    }
+
+    /* =========================================================================
+       9. LECTURES & CONFERENCES
+       ========================================================================= */
+    .lecture-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .lecture-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .role-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      background-color: var(--accent-amber-bg);
+      color: var(--accent-amber);
+      border: 1px solid var(--accent-amber-border);
+    }
+
+    .conf-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .conf-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .conf-title {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+      margin-top: 0.45rem;
+    }
+
+    .conf-event {
+      font-size: 0.84rem;
+      color: var(--text-body);
+      margin-top: 0.35rem;
+    }
+
+    .conf-venue {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* =========================================================================
+       10. TEACHING, SOFTWARE & CONTACT
+       ========================================================================= */
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .soft-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .reviewer-item {
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .reviewer-item em {
+      font-style: italic;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      margin-bottom: 0.6rem;
+      font-size: 0.88rem;
+    }
+
+    /* =========================================================================
+       11. TOAST NOTIFICATION & FOOTER
+       ========================================================================= */
+    .toast-banner {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 200;
+      background-color: #102A43;
+      color: #FFFFFF;
+      padding: 0.72rem 1.15rem;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      padding: 1.5rem 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    /* =========================================================================
+       12. RESPONSIVE BREAKPOINTS
+       ========================================================================= */
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
       }
-    })();
-  </script>
+
+      .mobile-menu-toggle {
+        display: inline-flex;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .portrait-column {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+      }
+
+      .stat-pills {
+        width: auto;
+        flex: 1 1 200px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .two-col-grid,
+      .interests-grid,
+      .scholars-grid,
+      .conf-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        padding: 1.5rem;
+      }
+
+      .hero-title {
+        font-size: 1.95rem;
+      }
+
+      .pub-card {
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+    }
+  </style>
 </head>
+<body>
 
-<body id="top" class="bg-alabaster text-navy-muted dark:bg-slate-950 dark:text-slate-300 font-sans antialiased selection:bg-amberaccent/15 selection:text-navy dark:selection:bg-amber-500/30 dark:selection:text-amber-100 transition-colors duration-200">
+  <!-- Toast Notification (for Copy Email & Copy BibTeX) -->
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite">Copied to clipboard!</div>
 
-  <!-- Toast Notification (Replaces alert() for clipboard feedback) -->
-  <div
-    id="toast"
-    role="status"
-    aria-live="polite"
-    class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-navy dark:bg-slate-800 text-white text-xs sm:text-sm font-medium shadow-lg border border-white/10"
-  >
-    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-    </svg>
-    <span id="toast-message">Copied to clipboard!</span>
-  </div>
+  <!-- =======================================================================
+       1. STICKY TOP NAVIGATION BAR
+       ======================================================================= -->
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-bar">
+        <a href="#about" class="brand-name">Dr. Abdhut Deheri</a>
 
-  <!-- Sticky Top Navigation Bar -->
-  <header class="sticky top-0 z-40 bg-alabaster/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-gray-200/90 dark:border-slate-800/80">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 gap-3">
-        <!-- Brand / Name -->
-        <a href="#about" class="font-serif text-lg sm:text-xl font-semibold text-navy dark:text-white tracking-tight hover:opacity-80 transition-opacity shrink-0">
-          Dr. Abdhut Deheri
-        </a>
-
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden lg:flex items-center space-x-5 text-xs xl:text-sm font-medium text-slate-600 dark:text-slate-300" aria-label="Main Navigation">
-          <a href="#about" data-nav="about" class="nav-link py-1 border-b-2 border-transparent hover:text-navy dark:hover:text-amber-400 transition-colors">About</a>
-          <a href="#background" data-nav="background" class="nav-link py-1 border-b-2 border-transparent hover:text-navy dark:hover:text-amber-400 transition-colors">Background</a>
-          <a href="#publications" data-nav="publications" class="nav-link py-1 border-b-2 border-transparent hover:text-navy dark:hover:text-amber-400 transition-colors">Publications</a>
-          <a href="#scholars" data-nav="scholars" class="nav-link py-1 border-b-2 border-transparent hover:text-navy dark:hover:text-amber-400 transition-colors">PhD Scholars</a>
-          <a href="#lectures" data-nav="lectures" class="nav-link py-1 border-b-2 border-transparent hover:text-navy dark:hover:text-amber-400 transition-colors">Lectures</a>
-          <a href="#conferences" data-nav="conferences" class="nav-link py-1 border-b-2 border-transparent hover:text-navy dark:hover:text-amber-400 transition-colors">Conferences</a>
-          <a href="#teaching" data-nav="teaching" class="nav-link py-1 border-b-2 border-transparent hover:text-navy dark:hover:text-amber-400 transition-colors">Teaching</a>
-          <a href="#contact" data-nav="contact" class="nav-link py-1 border-b-2 border-transparent hover:text-navy dark:hover:text-amber-400 transition-colors">Contact</a>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#about">About</a>
+          <a href="#education">Education</a>
+          <a href="#publications">Publications</a>
+          <a href="#scholars">PhD Scholars</a>
+          <a href="#lectures">Lectures</a>
+          <a href="#conferences">Conferences</a>
+          <a href="#teaching">Teaching</a>
+          <a href="#contact">Contact</a>
         </nav>
 
-        <!-- Right Controls: Download CV, Theme Toggle, Mobile Hamburger -->
-        <div class="flex items-center gap-2 shrink-0">
-          <a
-            href="cv.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Upload cv.pdf to your GitHub repository root"
-            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-navy text-white hover:bg-navy-light dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400 transition-colors shadow-sm"
-          >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            Download CV
-          </a>
-
-          <!-- Theme Toggle -->
-          <button
-            id="theme-toggle"
-            type="button"
-            aria-label="Toggle Light or Dark Mode"
-            title="Toggle Light / Dark Mode"
-            class="p-2 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-amber-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-          >
-            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="5"></circle>
-              <path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
-            </svg>
-            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
-            </svg>
+        <div class="nav-actions">
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle Light or Dark Theme" title="Toggle Light / Dark Theme">
+            <span id="theme-icon" aria-hidden="true">&#9790;</span>
           </button>
-
-          <!-- Mobile Hamburger -->
-          <button
-            id="mobile-menu-btn"
-            type="button"
-            aria-label="Open Navigation Menu"
-            aria-expanded="false"
-            class="lg:hidden p-2 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-navy dark:text-slate-200"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
+          <button id="mobile-menu-btn" class="icon-btn mobile-menu-toggle" type="button" aria-label="Open Navigation Menu" aria-expanded="false">
+            <span aria-hidden="true">&#9776;</span>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-2 pb-4 space-y-1 shadow-md">
-      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">About</a>
-      <a href="#background" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Appointments &amp; Education</a>
-      <a href="#publications" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Publications</a>
-      <a href="#scholars" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">PhD Scholars</a>
-      <a href="#lectures" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Invited Lectures &amp; Talks</a>
-      <a href="#conferences" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Conferences &amp; FDPs</a>
-      <a href="#teaching" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Teaching &amp; Service</a>
-      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Contact</a>
-      <div class="pt-2 border-t border-gray-100 dark:border-slate-800 sm:hidden">
-        <a href="cv.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl text-sm font-semibold bg-navy text-white dark:bg-amber-500 dark:text-slate-950">
-          Download CV (PDF)
-        </a>
-      </div>
-    </div>
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#publications">Publications</a>
+      <a href="#scholars">PhD Scholars</a>
+      <a href="#lectures">Lectures</a>
+      <a href="#conferences">Conferences</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
-  <!-- Main Content Container -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-20 sm:space-y-24">
+  <main class="container">
 
-    <!-- ===================================================================== -->
-    <!-- 1. HERO & PROFILE SECTION                                             -->
-    <!-- ===================================================================== -->
-    <section id="about" class="scroll-mt-24 space-y-8">
-      <div class="p-6 sm:p-8 lg:p-10 rounded-3xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 shadow-sm">
-        <div class="flex flex-col md:flex-row items-start gap-6 sm:gap-8">
-          <!-- Profile Photo with Graceful AD Monogram Fallback -->
-          <div class="shrink-0">
-            <div class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden bg-navy text-white dark:bg-slate-800 border-2 border-amberaccent/30 dark:border-amber-500/30 shadow-md flex items-center justify-center">
-              <img
-                src="profile.jpg"
-                alt="Dr. Abdhut Deheri"
-                class="w-full h-full object-cover"
-                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-              />
-              <span class="hidden font-serif text-3xl sm:text-4xl font-bold tracking-wider text-amber-300 select-none">
-                AD
+    <!-- =====================================================================
+         2. HERO & ABOUT SECTION (#about)
+         ===================================================================== -->
+    <section id="about">
+      <div class="card hero-card">
+        <div class="hero-grid">
+          <!-- Left Column: Portrait + Stat Badges -->
+          <div class="portrait-column">
+            <div class="portrait-frame">
+              <img src="profile.jpg" alt="Dr. Abdhut Deheri" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="portrait-fallback" aria-label="AD Monogram">AD</div>
+            </div>
+
+            <div class="stat-pills">
+              <span class="stat-pill">11+ Peer-Reviewed Articles</span>
+              <span class="stat-pill">4 Current PhD Scholars</span>
+              <span class="stat-pill">UGC-NET &amp; JRF</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Affiliation, Quote, Links & Interests -->
+          <div>
+            <p class="eyebrow">DEPARTMENT OF ECONOMICS &bull; CENTRAL UNIVERSITY OF RAJASTHAN</p>
+            <h1 class="hero-title">Dr. Abdhut Deheri</h1>
+            <p class="hero-designation">
+              Assistant Professor of Economics, School of Social Sciences, Central University of Rajasthan, Ajmer, India
+            </p>
+
+            <blockquote class="hero-quote">
+              &ldquo;To apply my time, skills, and passion for research to illuminate unexplored avenues within existing literature. Committed to meticulous inquiry and innovation, I aim to contribute fresh insights that enrich scholarly discourse and propel the boundaries of knowledge forward.&rdquo;
+            </blockquote>
+
+            <div class="profile-links">
+              <a href="cv.pdf" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn-primary">
+                Download CV
+              </a>
+              <a href="https://scholar.google.com/citations?user=hFIBzu0AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="pill-btn">
+                Google Scholar
+              </a>
+              <a href="https://www.curaj.ac.in/faculty/abdhut-deheri" target="_blank" rel="noopener noreferrer" class="pill-btn">
+                CURAJ Profile
+              </a>
+              <a href="https://orcid.org/0000-0002-2536-7525" target="_blank" rel="noopener noreferrer" class="pill-btn">
+                ORCID: 0000-0002-2536-7525
+              </a>
+              <a href="https://www.scopus.com/authid/detail.uri?authorId=57328467400" target="_blank" rel="noopener noreferrer" class="pill-btn">
+                Scopus ID: 57328467400
+              </a>
+              <a href="https://vidwan.inflibnet.ac.in/profile/337570" target="_blank" rel="noopener noreferrer" class="pill-btn">
+                Vidwan ID: 337570
+              </a>
+              <span class="pill-btn">
+                ResearcherID: ABF-9408-2022
               </span>
             </div>
-          </div>
 
-          <!-- Name, Affiliation & Academic IDs -->
-          <div class="flex-1 min-w-0">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-amberaccent/10 dark:bg-amber-500/15 text-amberaccent dark:text-amber-300 border border-amberaccent/20 dark:border-amber-500/30 mb-3">
-              <span>Faculty Profile &middot; Economics</span>
-            </div>
-
-            <h1 class="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-navy dark:text-white tracking-tight leading-tight">
-              Dr. Abdhut Deheri
-            </h1>
-
-            <p class="mt-2 text-base sm:text-lg font-semibold text-navy-muted dark:text-slate-200">
-              Assistant Professor of Economics
-            </p>
-            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Department of Economics, School of Social Sciences, Central University of Rajasthan,<br class="hidden sm:inline" />
-              NH-8, Bandarsindri, Kishangarh, Ajmer – 305817, Rajasthan, India
-            </p>
-
-            <!-- Quick Contact & Action Buttons -->
-            <div class="mt-4 flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onclick="copyText('abdhut.deheri@curaj.ac.in', 'Copied abdhut.deheri@curaj.ac.in!')"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-navy text-white hover:bg-navy-light dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400 transition-colors shadow-sm"
-              >
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-                Copy Email
-              </button>
-
-              <a
-                href="cv.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-alabaster dark:bg-slate-800 text-navy dark:text-slate-200 border border-gray-200 dark:border-slate-700 hover:border-amberaccent dark:hover:border-amber-400 transition-colors"
-              >
-                <svg class="w-3.5 h-3.5 text-amberaccent dark:text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-                Curriculum Vitae (PDF)
-              </a>
-            </div>
-
-            <!-- Academic Profile Badges -->
-            <div id="profile-links-container" class="mt-5 flex flex-wrap items-center gap-2">
-              <!-- Populated from SITE_DATA.profileLinks -->
+            <div class="interests-grid">
+              <div class="interest-box">
+                <h3>Research Interests</h3>
+                <p>Macroeconomic Policies and Issues, Monetary Economics, International Trade, Public Finance, International Finance, Energy Economics.</p>
+              </div>
+              <div class="interest-box">
+                <h3>Teaching Interests</h3>
+                <p>Econometrics, Macroeconomics, Microeconomics, International Trade, Public Finance, Mathematical Economics, Statistics.</p>
+              </div>
             </div>
           </div>
-        </div>
-
-        <!-- Career Objective Quote -->
-        <blockquote class="mt-7 pt-6 border-t border-gray-100 dark:border-slate-800 font-serif italic text-base sm:text-lg text-navy-muted dark:text-slate-300 leading-relaxed">
-          &ldquo;To apply my time, skills, and passion for research to illuminate unexplored avenues within existing literature. Committed to meticulous inquiry and innovation, I aim to contribute fresh insights that enrich scholarly discourse and propel the boundaries of knowledge forward.&rdquo;
-        </blockquote>
-
-        <!-- Research Interests Tags -->
-        <div class="mt-6 pt-5 border-t border-gray-100 dark:border-slate-800">
-          <h2 class="text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-3">
-            Primary Research Interests
-          </h2>
-          <div id="research-interests-container" class="flex flex-wrap gap-2">
-            <!-- Populated from SITE_DATA.researchInterests -->
-          </div>
-        </div>
-      </div>
-
-      <!-- Key Metrics Strip -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 shadow-sm">
-          <p class="font-serif text-2xl sm:text-3xl font-bold text-navy dark:text-white">11</p>
-          <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-amberaccent dark:text-amber-400">Peer-Reviewed Articles</p>
-          <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">International &amp; National Journals</p>
-        </div>
-
-        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 shadow-sm">
-          <p class="font-serif text-2xl sm:text-3xl font-bold text-navy dark:text-white">4</p>
-          <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-amberaccent dark:text-amber-400">Current PhD Scholars</p>
-          <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Central University of Rajasthan</p>
-        </div>
-
-        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 shadow-sm">
-          <p class="font-serif text-2xl sm:text-3xl font-bold text-navy dark:text-white">Q1 / SSCI</p>
-          <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-amberaccent dark:text-amber-400">Indexed Publications</p>
-          <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Springer, Elsevier, Emerald, SAGE</p>
-        </div>
-
-        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 shadow-sm">
-          <p class="font-serif text-2xl sm:text-3xl font-bold text-navy dark:text-white">NET &amp; JRF</p>
-          <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-amberaccent dark:text-amber-400">UGC Rank Holder Fellow</p>
-          <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">1st Rank in B.A. Economics (Hons)</p>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- 2. ACADEMIC APPOINTMENTS, EDUCATION & HONOURS                         -->
-    <!-- ===================================================================== -->
-    <section id="background" class="scroll-mt-24">
-      <div class="border-b border-gray-200 dark:border-slate-800 pb-4">
-        <p class="text-xs font-semibold uppercase tracking-widest text-amberaccent dark:text-amber-400">Curriculum Vitae Highlights</p>
-        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-navy dark:text-white mt-1">
-          Academic Appointments &amp; Education
-        </h2>
+    <!-- =====================================================================
+         3. ACADEMIC APPOINTMENTS & EDUCATION (#education)
+         ===================================================================== -->
+    <section id="education">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Academic Background</p>
+          <h2 class="section-title">Academic Appointments &amp; Education</h2>
+        </div>
       </div>
 
-      <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Appointments & Academic Honours -->
-        <div class="space-y-6">
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 shadow-sm">
-            <h3 class="font-serif text-lg font-semibold text-navy dark:text-white mb-5">
-              Academic Appointments
-            </h3>
-            <ol id="employment-list" class="relative border-l-2 border-gray-200 dark:border-slate-800 ml-2 space-y-6">
-              <!-- Populated from SITE_DATA.employment -->
-            </ol>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 shadow-sm">
-            <h3 class="font-serif text-lg font-semibold text-navy dark:text-white mb-4">
-              Fellowships &amp; Academic Honours
-            </h3>
-            <ul id="achievements-list" class="space-y-3 text-sm text-navy-muted dark:text-slate-300 leading-relaxed">
-              <!-- Populated from SITE_DATA.achievements -->
-            </ul>
-          </div>
+      <div class="two-col-grid">
+        <!-- Column 1: Academic Appointments -->
+        <div class="card">
+          <h3 class="subcard-title">Academic Appointments</h3>
+          <ol class="timeline">
+            <li class="timeline-item">
+              <span class="timeline-date">May 2025 – Present</span>
+              <h4 class="timeline-role">Assistant Professor of Economics</h4>
+              <p class="timeline-org">Department of Economics, School of Social Sciences</p>
+              <p class="timeline-desc">Central University of Rajasthan, Ajmer, Rajasthan, India.</p>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-date">Jan 2023 – May 2025</span>
+              <h4 class="timeline-role">Assistant Professor of Economics</h4>
+              <p class="timeline-org">Department of Social Sciences, School of Social Sciences and Languages</p>
+              <p class="timeline-desc">Vellore Institute of Technology (VIT), Vellore, Tamil Nadu, India.</p>
+            </li>
+          </ol>
         </div>
 
-        <!-- Educational Qualifications -->
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 shadow-sm">
-          <h3 class="font-serif text-lg font-semibold text-navy dark:text-white mb-5">
-            Educational Qualifications
-          </h3>
-          <ol id="education-list" class="relative border-l-2 border-gray-200 dark:border-slate-800 ml-2 space-y-6">
-            <!-- Populated from SITE_DATA.education -->
+        <!-- Column 2: Educational Qualifications -->
+        <div class="card">
+          <h3 class="subcard-title">Educational Qualifications</h3>
+          <ol class="timeline">
+            <li class="timeline-item">
+              <span class="timeline-date">2017 – 2024</span>
+              <h4 class="timeline-role">Ph.D. in Economics</h4>
+              <p class="timeline-org">Department of Economics, Pondicherry University</p>
+              <p class="timeline-desc">Supervisor: Prof. M. Ramachandran. Thesis: &ldquo;Three Empirical Issues in Macroeconomics&rdquo;.</p>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-date">2015 – 2017</span>
+              <h4 class="timeline-role">M.A. in Applied Economics</h4>
+              <p class="timeline-org">Department of Economics, Pondicherry University</p>
+              <p class="timeline-desc">CGPA: 9.36 (First Class with Distinction). Dissertation: &ldquo;The Long Run Effect of Fiscal Variables on Output in India&rdquo; (Supervisor: Prof. M. Ramachandran).</p>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-date">2015 – 2016</span>
+              <h4 class="timeline-role">PG Diploma in Foreign Trade</h4>
+              <p class="timeline-org">Department of International Business, Pondicherry University</p>
+              <p class="timeline-desc">64.50% (First Class).</p>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-date">2012 – 2015</span>
+              <h4 class="timeline-role">B.A. in Economics (Honours)</h4>
+              <p class="timeline-org">Panchayat College, Bargarh, Sambalpur University, Burla</p>
+              <p class="timeline-desc">62.44% (First Class Honours with Distinction — 1st Rank).</p>
+            </li>
           </ol>
         </div>
       </div>
+
+      <!-- Full-width Sub-card: Fellowships & Academic Honours -->
+      <div class="card honours-card">
+        <h3 class="subcard-title">Fellowships &amp; Academic Honours</h3>
+        <ul class="honours-list">
+          <li class="honour-item">
+            <span class="honour-dot">&#9733;</span>
+            <span>Qualified UGC-National Eligibility Test (NET) &amp; Junior Research Fellowship (JRF) in Economics (2019).</span>
+          </li>
+          <li class="honour-item">
+            <span class="honour-dot">&#9733;</span>
+            <span>Recipient of UGC University Rank Holder Fellowship (2015–2017) for securing 1st Rank in B.A. Economics.</span>
+          </li>
+          <li class="honour-item">
+            <span class="honour-dot">&#9733;</span>
+            <span>1st Rank in B.A. Economics (Hons), Sambalpur University (2015).</span>
+          </li>
+        </ul>
+      </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- 3. PEER-REVIEWED PUBLICATIONS (SEARCHABLE & FILTERABLE)               -->
-    <!-- ===================================================================== -->
-    <section id="publications" class="scroll-mt-24">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-gray-200 dark:border-slate-800 pb-4">
+    <!-- =====================================================================
+         4. PUBLICATIONS (#publications)
+         ===================================================================== -->
+    <section id="publications">
+      <div class="section-header">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-widest text-amberaccent dark:text-amber-400">Scholarship &amp; Research Output</p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-navy dark:text-white mt-1">
-            Peer-Reviewed Publications
-          </h2>
+          <p class="eyebrow">Peer-Reviewed Research</p>
+          <h2 class="section-title">Publications</h2>
         </div>
-        <p id="pub-count" class="font-mono text-xs text-slate-500 dark:text-slate-400">
-          Showing 11 of 11 publications
+        <span id="pub-counter" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted);">Showing 11 of 11</span>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="filter-toolbar">
+        <input
+          id="pub-search-input"
+          class="search-input"
+          type="search"
+          placeholder="Search publications by title, co-author, journal, or indexing (e.g., Q1, SSCI, oil, remittances)..."
+          aria-label="Search publications"
+        />
+
+        <div class="filter-pills" role="group" aria-label="Filter publications">
+          <button type="button" class="filter-btn pub-filter active" data-filter="all">All (11)</button>
+          <button type="button" class="filter-btn pub-filter" data-filter="2025-2026">2025–2026</button>
+          <button type="button" class="filter-btn pub-filter" data-filter="2023-2024">2023–2024</button>
+          <button type="button" class="filter-btn pub-filter" data-filter="2021-2022">2021–2022</button>
+          <button type="button" class="filter-btn pub-filter" data-filter="q1-ssci">Q1 / SSCI</button>
+        </div>
+      </div>
+
+      <!-- Static HTML List of All 11 Publications -->
+      <div id="pub-list" class="pub-list">
+
+        <!-- Publication 1 -->
+        <article class="card pub-card" data-year="2026" data-tags="2025-2026 q1-ssci">
+          <span class="pub-year-badge">2026</span>
+          <div class="pub-body">
+            <h3 class="pub-title">Is the relationship between remittances and financial development in India nonlinear?</h3>
+            <p class="pub-authors"><strong>Abdhut Deheri</strong> &amp; Sharvadharshi Ketharinath</p>
+            <p class="pub-journal"><em>Economic Change and Restructuring</em>, Vol. 59 (2026).</p>
+            <div class="pub-footer">
+              <div class="badge-row">
+                <span class="index-badge">Springer Nature</span>
+                <span class="index-badge">ABDC-B</span>
+                <span class="index-badge highlight">Scopus-Q1</span>
+                <span class="index-badge highlight">WoS-Q1</span>
+                <span class="index-badge highlight">SSCI</span>
+                <span class="index-badge highlight">IF: 3.8</span>
+              </div>
+              <div class="pub-actions">
+                <a href="https://doi.org/10.1007/s10644-026-10043-3" target="_blank" rel="noopener noreferrer" class="action-btn">DOI</a>
+                <button type="button" class="action-btn copy-bibtex-btn" data-bibtex="@article{deheri2026remittances, author={Deheri, Abdhut and Ketharinath, Sharvadharshi}, title={Is the relationship between remittances and financial development in India nonlinear?}, journal={Economic Change and Restructuring}, volume={59}, year={2026}, doi={10.1007/s10644-026-10043-3}}">Copy BibTeX</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Publication 2 -->
+        <article class="card pub-card" data-year="2026" data-tags="2025-2026 q1-ssci">
+          <span class="pub-year-badge">2026</span>
+          <div class="pub-body">
+            <h3 class="pub-title">On the asymmetric effects of geopolitical risks on investment in India</h3>
+            <p class="pub-authors"><strong>Abdhut Deheri</strong> &amp; Stefy Carmel</p>
+            <p class="pub-journal"><em>Journal of Financial Economic Policy</em>, June 2026.</p>
+            <div class="pub-footer">
+              <div class="badge-row">
+                <span class="index-badge">Emerald</span>
+                <span class="index-badge">ABDC-B</span>
+                <span class="index-badge highlight">Scopus-Q1</span>
+                <span class="index-badge highlight">WoS-Q1</span>
+                <span class="index-badge highlight">IF: 2.8</span>
+              </div>
+              <div class="pub-actions">
+                <a href="https://doi.org/10.1108/JFEP-10-2025-0463" target="_blank" rel="noopener noreferrer" class="action-btn">DOI</a>
+                <button type="button" class="action-btn copy-bibtex-btn" data-bibtex="@article{deheri2026geopolitical, author={Deheri, Abdhut and Carmel, Stefy}, title={On the asymmetric effects of geopolitical risks on investment in India}, journal={Journal of Financial Economic Policy}, year={2026}, doi={10.1108/JFEP-10-2025-0463}}">Copy BibTeX</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Publication 3 -->
+        <article class="card pub-card" data-year="2024" data-tags="2023-2024">
+          <span class="pub-year-badge">2024</span>
+          <div class="pub-body">
+            <h3 class="pub-title">On the Long-run Sustainability of Current Account Deficits in India: Some Insights from Linear and Non-linear Cointegration Tests</h3>
+            <p class="pub-authors"><strong>Abdhut Deheri</strong> (Sole Author)</p>
+            <p class="pub-journal"><em>The Indian Economic Journal</em>, 72(4), 585–601 (2024).</p>
+            <div class="pub-footer">
+              <div class="badge-row">
+                <span class="index-badge">SAGE</span>
+                <span class="index-badge">ABDC-B</span>
+                <span class="index-badge">UGC CARE Group I</span>
+              </div>
+              <div class="pub-actions">
+                <a href="https://doi.org/10.1177/00194662241238491" target="_blank" rel="noopener noreferrer" class="action-btn">DOI</a>
+                <button type="button" class="action-btn copy-bibtex-btn" data-bibtex="@article{deheri2024cad, author={Deheri, Abdhut}, title={On the Long-run Sustainability of Current Account Deficits in India: Some Insights from Linear and Non-linear Cointegration Tests}, journal={The Indian Economic Journal}, volume={72}, number={4}, pages={585--601}, year={2024}, doi={10.1177/00194662241238491}}">Copy BibTeX</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Publication 4 -->
+        <article class="card pub-card" data-year="2024" data-tags="2023-2024 q1-ssci">
+          <span class="pub-year-badge">2024</span>
+          <div class="pub-body">
+            <h3 class="pub-title">Understanding Corruption in India: Determinants, Nonlinear Dynamics, and Policy Implications</h3>
+            <p class="pub-authors"><strong>Abdhut Deheri</strong>, Kumar Shaurav &amp; Badri Nath Narayan</p>
+            <p class="pub-journal"><em>International Journal of Emerging Markets</em> (2024).</p>
+            <div class="pub-footer">
+              <div class="badge-row">
+                <span class="index-badge">Emerald</span>
+                <span class="index-badge">ABDC-B</span>
+                <span class="index-badge">Scopus-Q2</span>
+                <span class="index-badge highlight">SSCI</span>
+              </div>
+              <div class="pub-actions">
+                <a href="https://doi.org/10.1108/IJOEM-08-2023-1273" target="_blank" rel="noopener noreferrer" class="action-btn">DOI</a>
+                <button type="button" class="action-btn copy-bibtex-btn" data-bibtex="@article{deheri2024corruption, author={Deheri, Abdhut and Shaurav, Kumar and Narayan, Badri Nath}, title={Understanding Corruption in India: Determinants, Nonlinear Dynamics, and Policy Implications}, journal={International Journal of Emerging Markets}, year={2024}, doi={10.1108/IJOEM-08-2023-1273}}">Copy BibTeX</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Publication 5 -->
+        <article class="card pub-card" data-year="2024" data-tags="2023-2024 q1-ssci">
+          <span class="pub-year-badge">2024</span>
+          <div class="pub-body">
+            <h3 class="pub-title">Do fluctuations in global crude oil prices have an asymmetric effect on oil product pricing in India?</h3>
+            <p class="pub-authors"><strong>Abdhut Deheri</strong> &amp; Stefy Carmel</p>
+            <p class="pub-journal"><em>Economic Change and Restructuring</em>, 57(1), 1–22 (2024).</p>
+            <div class="pub-footer">
+              <div class="badge-row">
+                <span class="index-badge">Springer Nature</span>
+                <span class="index-badge">ABDC-B</span>
+                <span class="index-badge">Scopus-Q2</span>
+                <span class="index-badge highlight">SSCI</span>
+              </div>
+              <div class="pub-actions">
+                <a href="https://doi.org/10.1007/s10644-024-09599-9" target="_blank" rel="noopener noreferrer" class="action-btn">DOI</a>
+                <button type="button" class="action-btn copy-bibtex-btn" data-bibtex="@article{deheri2024crudeoil, author={Deheri, Abdhut and Carmel, Stefy}, title={Do fluctuations in global crude oil prices have an asymmetric effect on oil product pricing in India?}, journal={Economic Change and Restructuring}, volume={57}, number={1}, pages={1--22}, year={2024}, doi={10.1007/s10644-024-09599-9}}">Copy BibTeX</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Publication 6 -->
+        <article class="card pub-card" data-year="2024" data-tags="2023-2024 q1-ssci">
+          <span class="pub-year-badge">2024</span>
+          <div class="pub-body">
+            <h3 class="pub-title">The Impact of Global Oil Market Shocks on India's Merchandise Trade Balances</h3>
+            <p class="pub-authors"><strong>Abdhut Deheri</strong> &amp; Sunit Kumar Sahu</p>
+            <p class="pub-journal"><em>Energy Research Letters</em>, 4 (2024).</p>
+            <div class="pub-footer">
+              <div class="badge-row">
+                <span class="index-badge highlight">Scopus-Q1</span>
+              </div>
+              <div class="pub-actions">
+                <a href="https://doi.org/10.46557/001c.77528" target="_blank" rel="noopener noreferrer" class="action-btn">DOI</a>
+                <button type="button" class="action-btn copy-bibtex-btn" data-bibtex="@article{deheri2024trade, author={Deheri, Abdhut and Sahu, Sunit Kumar}, title={The Impact of Global Oil Market Shocks on India's Merchandise Trade Balances}, journal={Energy Research Letters}, volume={4}, year={2024}, doi={10.46557/001c.77528}}">Copy BibTeX</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Publication 7 -->
+        <article class="card pub-card" data-year="2023" data-tags="2023-2024">
+          <span class="pub-year-badge">2023</span>
+          <div class="pub-body">
+            <h3 class="pub-title">The Nexus between Inflation and Inflation Uncertainty in India: Evidence from CPI data</h3>
+            <p class="pub-authors"><strong>Abdhut Deheri</strong> (Sole Author)</p>
+            <p class="pub-journal"><em>Asian Economics Letters</em>, 4 (2023).</p>
+            <div class="pub-footer">
+              <div class="badge-row">
+                <span class="index-badge">Peer-Reviewed</span>
+              </div>
+              <div class="pub-actions">
+                <a href="https://doi.org/10.46557/001c.74558" target="_blank" rel="noopener noreferrer" class="action-btn">DOI</a>
+                <button type="button" class="action-btn copy-bibtex-btn" data-bibtex="@article{deheri2023inflation, author={Deheri, Abdhut}, title={The Nexus between Inflation and Inflation Uncertainty in India: Evidence from CPI data}, journal={Asian Economics Letters}, volume={4}, year={2023}, doi={10.46557/001c.74558}}">Copy BibTeX</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Publication 8 -->
+        <article class="card pub-card" data-year="2023" data-tags="2023-2024 q1-ssci">
+          <span class="pub-year-badge">2023</span>
+          <div class="pub-body">
+            <h3 class="pub-title">Does Indian economy asymmetrically respond to oil shocks?</h3>
+            <p class="pub-authors"><strong>Abdhut Deheri</strong> &amp; M. Ramachandran</p>
+            <p class="pub-journal"><em>The Journal of Economic Asymmetries</em>, 27, e00299 (2023).</p>
+            <div class="pub-footer">
+              <div class="badge-row">
+                <span class="index-badge">Elsevier</span>
+                <span class="index-badge">ABDC-B</span>
+                <span class="index-badge highlight">Scopus-Q1</span>
+              </div>
+              <div class="pub-actions">
+                <a href="https://doi.org/10.1016/j.jeca.2023.e00299" target="_blank" rel="noopener noreferrer" class="action-btn">DOI</a>
+                <button type="button" class="action-btn copy-bibtex-btn" data-bibtex="@article{deheri2023oilshocks, author={Deheri, Abdhut and Ramachandran, M.}, title={Does Indian economy asymmetrically respond to oil shocks?}, journal={The Journal of Economic Asymmetries}, volume={27}, pages={e00299}, year={2023}, doi={10.1016/j.jeca.2023.e00299}}">Copy BibTeX</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Publication 9 -->
+        <article class="card pub-card" data-year="2022" data-tags="2021-2022">
+          <span class="pub-year-badge">2022</span>
+          <div class="pub-body">
+            <h3 class="pub-title">The Nexus between Remittance Inflows and Financial Development in India: Substitutes or Complements?</h3>
+            <p class="pub-authors"><strong>Abdhut Deheri</strong> (Sole Author)</p>
+            <p class="pub-journal"><em>The Indian Economic Journal</em>, 70(4), 597–614 (2022).</p>
+            <div class="pub-footer">
+              <div class="badge-row">
+                <span class="index-badge">SAGE</span>
+                <span class="index-badge">ABDC-B</span>
+                <span class="index-badge">UGC CARE Group I</span>
+              </div>
+              <div class="pub-actions">
+                <a href="https://doi.org/10.1177/00194662221118313" target="_blank" rel="noopener noreferrer" class="action-btn">DOI</a>
+                <button type="button" class="action-btn copy-bibtex-btn" data-bibtex="@article{deheri2022remittances, author={Deheri, Abdhut}, title={The Nexus between Remittance Inflows and Financial Development in India: Substitutes or Complements?}, journal={The Indian Economic Journal}, volume={70}, number={4}, pages={597--614}, year={2022}, doi={10.1177/00194662221118313}}">Copy BibTeX</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Publication 10 -->
+        <article class="card pub-card" data-year="2022" data-tags="2021-2022">
+          <span class="pub-year-badge">2022</span>
+          <div class="pub-body">
+            <h3 class="pub-title">Assessing the Long-run Sustainability of Public Debt and Fiscal Deficit in India</h3>
+            <p class="pub-authors"><strong>Abdhut Deheri</strong> &amp; Ajit Nag</p>
+            <p class="pub-journal"><em>Global Journal of Emerging Market Economies</em>, 15(3), 313–329 (2022).</p>
+            <div class="pub-footer">
+              <div class="badge-row">
+                <span class="index-badge">SAGE</span>
+                <span class="index-badge">Scopus-Q2</span>
+                <span class="index-badge">UGC CARE Group II</span>
+              </div>
+              <div class="pub-actions">
+                <a href="https://doi.org/10.1177/09749101221113881" target="_blank" rel="noopener noreferrer" class="action-btn">DOI</a>
+                <button type="button" class="action-btn copy-bibtex-btn" data-bibtex="@article{deheri2022fiscal, author={Deheri, Abdhut and Nag, Ajit}, title={Assessing the Long-run Sustainability of Public Debt and Fiscal Deficit in India}, journal={Global Journal of Emerging Market Economies}, volume={15}, number={3}, pages={313--329}, year={2022}, doi={10.1177/09749101221113881}}">Copy BibTeX</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Publication 11 -->
+        <article class="card pub-card" data-year="2021" data-tags="2021-2022">
+          <span class="pub-year-badge">2021</span>
+          <div class="pub-body">
+            <h3 class="pub-title">The Effects of Monetary Policy on Output and Inflation in India: A Time-varying Approach</h3>
+            <p class="pub-authors"><strong>Abdhut Deheri</strong> (Sole Author)</p>
+            <p class="pub-journal"><em>Economics Bulletin</em>, 41(3), 1603–1614 (2021).</p>
+            <div class="pub-footer">
+              <div class="badge-row">
+                <span class="index-badge">Scopus-Q3</span>
+                <span class="index-badge">ABDC-C</span>
+                <span class="index-badge">UGC CARE Group II</span>
+              </div>
+              <div class="pub-actions">
+                <a href="http://www.accessecon.com/Pubs/EB/2021/Volume41/EB-21-V41-13-P136.pdf" target="_blank" rel="noopener noreferrer" class="action-btn">Link</a>
+                <button type="button" class="action-btn copy-bibtex-btn" data-bibtex="@article{deheri2021monetary, author={Deheri, Abdhut}, title={The Effects of Monetary Policy on Output and Inflation in India: A Time-varying Approach}, journal={Economics Bulletin}, volume={41}, number={3}, pages={1603--1614}, year={2021}}">Copy BibTeX</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div id="pub-empty" class="card empty-notice">
+        <p><strong>No matching publications found.</strong> Try clearing your search query or selecting &ldquo;All (11)&rdquo;.</p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. PHD SUPERVISION & CURRENT SCHOLARS (#scholars)
+         ===================================================================== -->
+    <section id="scholars">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Doctoral Mentorship</p>
+          <h2 class="section-title">PhD Supervision &amp; Current Scholars</h2>
+          <p class="section-subtitle">Doctoral research scholars currently working under my supervision at the Department of Economics, Central University of Rajasthan.</p>
+        </div>
+      </div>
+
+      <div class="scholars-grid">
+        <!-- Scholar 1 -->
+        <article class="card scholar-card">
+          <div>
+            <div class="scholar-top">
+              <div class="scholar-avatar">PR</div>
+              <span class="status-badge">Ph.D. Scholar (Ongoing)</span>
+            </div>
+            <h3 class="scholar-name">Ms. Priya Rani</h3>
+            <p class="scholar-dept">Department of Economics, Central University of Rajasthan</p>
+          </div>
+          <div class="scholar-focus">
+            <span>Research Focus</span>
+            Empirical Macroeconomics &amp; Econometric Modelling
+          </div>
+        </article>
+
+        <!-- Scholar 2 -->
+        <article class="card scholar-card">
+          <div>
+            <div class="scholar-top">
+              <div class="scholar-avatar">KG</div>
+              <span class="status-badge">Ph.D. Scholar (Ongoing)</span>
+            </div>
+            <h3 class="scholar-name">Ms. Kashish Gupta</h3>
+            <p class="scholar-dept">Department of Economics, Central University of Rajasthan</p>
+          </div>
+          <div class="scholar-focus">
+            <span>Research Focus</span>
+            Macroeconomic Policy &amp; Financial Economics
+          </div>
+        </article>
+
+        <!-- Scholar 3 -->
+        <article class="card scholar-card">
+          <div>
+            <div class="scholar-top">
+              <div class="scholar-avatar">AS</div>
+              <span class="status-badge">Ph.D. Scholar (Ongoing)</span>
+            </div>
+            <h3 class="scholar-name">Mr. Alok Singh</h3>
+            <p class="scholar-dept">Department of Economics, Central University of Rajasthan</p>
+          </div>
+          <div class="scholar-focus">
+            <span>Research Focus</span>
+            Applied Econometrics &amp; Development Macroeconomics
+          </div>
+        </article>
+
+        <!-- Scholar 4 -->
+        <article class="card scholar-card">
+          <div>
+            <div class="scholar-top">
+              <div class="scholar-avatar">SC</div>
+              <span class="status-badge">Ph.D. Scholar (Ongoing)</span>
+            </div>
+            <h3 class="scholar-name">Mr. Sarthak Chaturvedi</h3>
+            <p class="scholar-dept">Department of Economics, Central University of Rajasthan</p>
+          </div>
+          <div class="scholar-focus">
+            <span>Research Focus</span>
+            Monetary Economics &amp; Open-Economy Macroeconomics
+          </div>
+        </article>
+      </div>
+
+      <div class="prospective-box">
+        <p>
+          <strong>Prospective PhD Candidates:</strong> Motivated students qualified in UGC-NET/JRF interested in pursuing doctoral research in Applied Macroeconomics, Monetary Policy, Time-Series Econometrics, and Energy or International Economics at the Central University of Rajasthan are welcome to send their CV and a brief research proposal via email.
         </p>
-      </div>
-
-      <!-- Search Input & Filter Tabs -->
-      <div class="mt-6 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
-        <div class="relative flex-1">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-          </svg>
-          <input
-            id="pub-search"
-            type="search"
-            placeholder="Search by title, co-author, journal, or indexing (e.g., Q1, SSCI, oil, remittances)..."
-            aria-label="Search publications"
-            class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bg-white dark:bg-slate-900 text-navy dark:text-white placeholder-slate-400 border border-gray-200 dark:border-slate-700 focus:outline-none focus:border-amberaccent dark:focus:border-amber-400 transition-colors"
-          />
-        </div>
-
-        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter publications by year or indexing">
-          <button type="button" data-pub-filter="all" class="pub-filter-btn px-3 py-2 rounded-xl text-xs font-semibold transition-colors bg-navy text-white dark:bg-amber-500 dark:text-slate-950">
-            All (11)
-          </button>
-          <button type="button" data-pub-filter="2025-2026" class="pub-filter-btn px-3 py-2 rounded-xl text-xs font-semibold transition-colors bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-gray-200 dark:border-slate-700 hover:border-navy dark:hover:border-amber-400">
-            2025–2026
-          </button>
-          <button type="button" data-pub-filter="2023-2024" class="pub-filter-btn px-3 py-2 rounded-xl text-xs font-semibold transition-colors bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-gray-200 dark:border-slate-700 hover:border-navy dark:hover:border-amber-400">
-            2023–2024
-          </button>
-          <button type="button" data-pub-filter="2021-2022" class="pub-filter-btn px-3 py-2 rounded-xl text-xs font-semibold transition-colors bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-gray-200 dark:border-slate-700 hover:border-navy dark:hover:border-amber-400">
-            2021–2022
-          </button>
-          <button type="button" data-pub-filter="q1-ssci" class="pub-filter-btn px-3 py-2 rounded-xl text-xs font-semibold transition-colors bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-gray-200 dark:border-slate-700 hover:border-navy dark:hover:border-amber-400">
-            Q1 / SSCI
-          </button>
-        </div>
-      </div>
-
-      <!-- Publications List -->
-      <div id="publications-list" class="mt-6 space-y-4">
-        <!-- Populated from SITE_DATA.publications -->
-      </div>
-
-      <!-- Empty Search State -->
-      <div id="pub-empty-state" class="hidden mt-6 p-8 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 text-center">
-        <p class="font-serif text-lg font-semibold text-navy dark:text-white">No matching publications found</p>
-        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Try clearing your search term or switching the filter tab.</p>
-        <button id="pub-reset-btn" type="button" class="mt-4 px-4 py-2 rounded-xl text-xs font-semibold bg-navy text-white dark:bg-amber-500 dark:text-slate-950">
-          Reset Filters
-        </button>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 4. PhD SUPERVISION & CURRENT SCHOLARS (2x2 GRID)                      -->
-    <!-- ===================================================================== -->
-    <section id="scholars" class="scroll-mt-24">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-gray-200 dark:border-slate-800 pb-4">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-widest text-amberaccent dark:text-amber-400">Doctoral Mentorship</p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-navy dark:text-white mt-1">
-            PhD Supervision &amp; Current Scholars
-          </h2>
-        </div>
-        <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
-          Department of Economics, CURAJ
-        </span>
-      </div>
-
-      <!-- 2x2 Grid of Current PhD Scholars -->
-      <div id="scholars-grid" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
-        <!-- Populated from SITE_DATA.scholars -->
-      </div>
-
-      <!-- Prospective PhD Scholars Callout -->
-      <div class="mt-6 p-5 sm:p-6 rounded-2xl bg-navy/[0.03] dark:bg-slate-900/80 border border-navy/15 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="space-y-1">
-          <h3 class="font-serif text-base sm:text-lg font-semibold text-navy dark:text-white">
-            Prospective PhD Applicants
-          </h3>
-          <p class="text-sm text-navy-muted dark:text-slate-300 leading-relaxed">
-            Motivated candidates interested in pursuing doctoral research in empirical macroeconomics, monetary policy, financial econometrics, international trade, or energy economics at the Central University of Rajasthan are welcome to reach out via email with their CV and a brief research proposal.
-          </p>
-        </div>
-        <a
-          href="mailto:abdhut.deheri@curaj.ac.in?subject=Prospective%20PhD%20Inquiry%20-%20CURAJ"
-          class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-navy text-white hover:bg-navy-light dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400 transition-colors"
-        >
-          Email Inquiry
+        <a href="mailto:abdhut.deheri@curaj.ac.in?subject=Prospective%20PhD%20Inquiry%20-%20CURAJ" class="pill-btn pill-btn-primary">
+          Send PhD Inquiry
         </a>
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- 5. INVITED LECTURES & TALKS DELIVERED                                 -->
-    <!-- ===================================================================== -->
-    <section id="lectures" class="scroll-mt-24">
-      <div class="border-b border-gray-200 dark:border-slate-800 pb-4">
-        <p class="text-xs font-semibold uppercase tracking-widest text-amberaccent dark:text-amber-400">Outreach &amp; Invited Talks</p>
-        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-navy dark:text-white mt-1">
-          Invited Lectures &amp; Talks Delivered
-        </h2>
-      </div>
-
-      <ol id="lectures-list" class="mt-8 relative border-l-2 border-gray-200 dark:border-slate-800 ml-3 space-y-6">
-        <!-- Populated from SITE_DATA.lectures -->
-      </ol>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 6. CONFERENCES, WORKSHOPS & FDPs (FILTERABLE TABS)                    -->
-    <!-- ===================================================================== -->
-    <section id="conferences" class="scroll-mt-24">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-gray-200 dark:border-slate-800 pb-4">
+    <!-- =====================================================================
+         6. INVITED LECTURES & TALKS DELIVERED (#lectures)
+         ===================================================================== -->
+    <section id="lectures">
+      <div class="section-header">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-widest text-amberaccent dark:text-amber-400">Academic Engagement</p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-navy dark:text-white mt-1">
-            Conferences, Workshops &amp; FDPs
-          </h2>
-        </div>
-
-        <div id="conf-filter-group" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter conferences and workshops">
-          <button data-conf-filter="all" class="conf-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors bg-navy text-white dark:bg-amber-500 dark:text-slate-950">
-            All (14)
-          </button>
-          <button data-conf-filter="conference" class="conf-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-gray-200 dark:border-slate-700 hover:border-navy dark:hover:border-amber-400">
-            Conferences (9)
-          </button>
-          <button data-conf-filter="fdp-workshop" class="conf-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-gray-200 dark:border-slate-700 hover:border-navy dark:hover:border-amber-400">
-            FDPs &amp; Workshops (5)
-          </button>
+          <p class="eyebrow">Academic Outreach</p>
+          <h2 class="section-title">Invited Lectures &amp; Talks Delivered</h2>
         </div>
       </div>
 
-      <div id="conferences-list" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- Populated from SITE_DATA.conferencesAndWorkshops -->
+      <div class="lecture-stack">
+        <!-- Lecture 1 -->
+        <article class="card">
+          <div class="lecture-meta">
+            <span class="role-tag">Resource Person</span>
+            <span class="timeline-date">6–8 October 2026</span>
+          </div>
+          <h3 class="timeline-role">Expert Sessions on &ldquo;Research Methodology&rdquo;</h3>
+          <p class="timeline-org">
+            Seven-Day Online Faculty Development Programme (FDP) on &ldquo;Research Methodology &amp; Teaching Transformation: Innovation and Technology&rdquo; (6–13 October 2026)
+          </p>
+          <p class="timeline-desc">
+            Organised by Research &amp; Publication Cell, Arihant College, Indore. Delivered expert sessions on &ldquo;Research Methodology&rdquo; covering applied econometrics, macroeconomics, research methods, and analytical techniques.
+          </p>
+        </article>
+
+        <!-- Lecture 2 -->
+        <article class="card">
+          <div class="lecture-meta">
+            <span class="role-tag">Invited Speaker</span>
+            <span class="timeline-date">22–23 August 2025</span>
+          </div>
+          <h3 class="timeline-role">Empowering Minds, Empowering Women: Advancing SDG 4 and 5 for Viksit Bharat</h3>
+          <p class="timeline-org">
+            Two-Day National Seminar on &ldquo;Advancing Sustainable Development Goals 4 and 5 for Viksit Bharat&rdquo;
+          </p>
+          <p class="timeline-desc">
+            Organised by Department of Economics, Laxminarayan College, Jharsuguda, Odisha.
+          </p>
+        </article>
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- 7. TEACHING, TECHNICAL EXPERTISE & PEER REVIEW                        -->
-    <!-- ===================================================================== -->
-    <section id="teaching" class="scroll-mt-24">
-      <div class="border-b border-gray-200 dark:border-slate-800 pb-4">
-        <p class="text-xs font-semibold uppercase tracking-widest text-amberaccent dark:text-amber-400">Instruction &amp; Service</p>
-        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-navy dark:text-white mt-1">
-          Teaching, Technical Expertise &amp; Peer Review
-        </h2>
-      </div>
-
-      <!-- Courses Taught & Teaching Interests -->
-      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 shadow-sm">
-          <h3 class="font-serif text-lg font-semibold text-navy dark:text-white mb-4">
-            Courses Taught
-          </h3>
-          <ul id="courses-taught-list" class="space-y-2.5 text-sm text-navy-muted dark:text-slate-300">
-            <!-- Populated from SITE_DATA.teaching.coursesTaught -->
-          </ul>
+    <!-- =====================================================================
+         7. CONFERENCES & WORKSHOPS ATTENDED (#conferences)
+         ===================================================================== -->
+    <section id="conferences">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Academic Engagement</p>
+          <h2 class="section-title">Conferences &amp; Workshops Attended</h2>
         </div>
 
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 shadow-sm">
-          <h3 class="font-serif text-lg font-semibold text-navy dark:text-white mb-4">
-            Teaching Interests
-          </h3>
-          <div id="teaching-interests-container" class="flex flex-wrap gap-2">
-            <!-- Populated from SITE_DATA.teaching.interests -->
-          </div>
-          <div class="mt-6 pt-5 border-t border-gray-100 dark:border-slate-800">
-            <h4 class="text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-3">
-              Econometric &amp; Technical Expertise
-            </h4>
-            <div id="software-strip" class="flex flex-wrap gap-2">
-              <!-- Populated from SITE_DATA.software -->
+        <div class="filter-pills" role="group" aria-label="Filter conferences and workshops">
+          <button type="button" class="filter-btn conf-filter active" data-conf-filter="all">All (14)</button>
+          <button type="button" class="filter-btn conf-filter" data-conf-filter="conference">Conferences (9)</button>
+          <button type="button" class="filter-btn conf-filter" data-conf-filter="workshop">FDPs &amp; Workshops (5)</button>
+        </div>
+      </div>
+
+      <div id="conf-grid" class="conf-grid">
+
+        <!-- Conference 1 -->
+        <article class="card conf-card" data-category="conference">
+          <div>
+            <div class="lecture-meta">
+              <span class="index-badge">Conference</span>
+              <span class="timeline-date">27–28 March 2026</span>
             </div>
+            <h3 class="conf-title">&ldquo;Inflation Expectations and the Efficacy of Monetary Policy in India&rdquo;</h3>
+            <p class="conf-event">Conference on Emerging Trends in Economics and Finance</p>
           </div>
+          <p class="conf-venue">Jointly organised by IIT Goa and BITS Pilani K K Birla Goa Campus.</p>
+        </article>
+
+        <!-- Conference 2 -->
+        <article class="card conf-card" data-category="conference">
+          <div>
+            <div class="lecture-meta">
+              <span class="index-badge">Conference</span>
+              <span class="timeline-date">19 December 2025</span>
+            </div>
+            <h3 class="conf-title">&ldquo;On the Asymmetric Effects of Geopolitical Risks on Investment in India&rdquo;</h3>
+            <p class="conf-event">Emerging Market Finance Trade Inaugural India Conference on Trade Wars, Economic Growth, and Financial Stability in India and the Asia-Pacific Region</p>
+          </div>
+          <p class="conf-venue">Organised by IIT Bombay.</p>
+        </article>
+
+        <!-- Conference 3 -->
+        <article class="card conf-card" data-category="conference">
+          <div>
+            <div class="lecture-meta">
+              <span class="index-badge">Conference</span>
+              <span class="timeline-date">12–13 December 2024</span>
+            </div>
+            <h3 class="conf-title">&ldquo;The Impact of Uncertainty Shocks on Macroeconomic Variables in Emerging Economies: A Time-varying Analysis&rdquo;</h3>
+            <p class="conf-event">9th International Conference on Empirical Issues in International Trade &amp; Finance (EIITF)</p>
+          </div>
+          <p class="conf-venue">IIFT Kolkata Campus.</p>
+        </article>
+
+        <!-- Conference 4 -->
+        <article class="card conf-card" data-category="conference">
+          <div>
+            <div class="lecture-meta">
+              <span class="index-badge">Conference</span>
+              <span class="timeline-date">4–6 January 2023</span>
+            </div>
+            <h3 class="conf-title">&ldquo;Does Indian economy asymmetrically respond to oil shock?&rdquo; (with Prof. M. Ramachandran)</h3>
+            <p class="conf-event">57th Annual Conference of The Indian Econometric Society (TIES)</p>
+          </div>
+          <p class="conf-venue">University of Hyderabad, Hyderabad.</p>
+        </article>
+
+        <!-- Conference 5 -->
+        <article class="card conf-card" data-category="conference">
+          <div>
+            <div class="lecture-meta">
+              <span class="index-badge">Conference</span>
+              <span class="timeline-date">21–23 December 2022</span>
+            </div>
+            <h3 class="conf-title">&ldquo;The Impact of Financial Development and Globalization on Income Inequality in India&rdquo; (with Mr. Sunit Kumar Sahu)</h3>
+            <p class="conf-event">IndiaLics International Conference</p>
+          </div>
+          <p class="conf-venue">School of Humanities and Social Sciences, IIT Indore.</p>
+        </article>
+
+        <!-- Conference 6 -->
+        <article class="card conf-card" data-category="conference">
+          <div>
+            <div class="lecture-meta">
+              <span class="index-badge">Conference</span>
+              <span class="timeline-date">16–17 December 2021</span>
+            </div>
+            <h3 class="conf-title">&ldquo;The Nexus between Remittance Inflows and Financial Development in India: Substitutes or Complements?&rdquo;</h3>
+            <p class="conf-event">7th International Conference on Empirical Issues in International Trade &amp; Finance (EIITF)</p>
+          </div>
+          <p class="conf-venue">IIFT Kolkata Campus (Virtual Mode).</p>
+        </article>
+
+        <!-- Conference 7 -->
+        <article class="card conf-card" data-category="conference">
+          <div>
+            <div class="lecture-meta">
+              <span class="index-badge">Conference</span>
+              <span class="timeline-date">19–20 November 2021</span>
+            </div>
+            <h3 class="conf-title">&ldquo;Is India's Current Account Deficit Sustainable? Some Insights From Linear and Nonlinear Tests&rdquo;</h3>
+            <p class="conf-event">3rd Rajagiri Conference on Economics and Finance</p>
+          </div>
+          <p class="conf-venue">Rajagiri Business School &amp; Rajagiri College of Social Sciences, Kochi (with TIES &amp; Waikato Management School, New Zealand).</p>
+        </article>
+
+        <!-- Conference 8 -->
+        <article class="card conf-card" data-category="conference">
+          <div>
+            <div class="lecture-meta">
+              <span class="index-badge">Conference</span>
+              <span class="timeline-date">8–10 January 2020</span>
+            </div>
+            <h3 class="conf-title">&ldquo;The Impact of Uncertainty Shocks on Indian economy&rdquo; (with Prof. M. Ramachandran)</h3>
+            <p class="conf-event">56th Annual Conference of The Indian Econometric Society (TIES)</p>
+          </div>
+          <p class="conf-venue">Madurai Kamaraj University, Madurai, Tamil Nadu.</p>
+        </article>
+
+        <!-- Conference 9 -->
+        <article class="card conf-card" data-category="conference">
+          <div>
+            <div class="lecture-meta">
+              <span class="index-badge">Conference</span>
+              <span class="timeline-date">2018</span>
+            </div>
+            <h3 class="conf-title">&ldquo;The Macroeconomic Impact of Oil Price Shocks&rdquo; (with Prof. M. Ramachandran)</h3>
+            <p class="conf-event">54th Annual Conference of The Indian Econometric Society (TIES)</p>
+          </div>
+          <p class="conf-venue">Shri Mata Vaishno Devi University, Katra, Jammu &amp; Kashmir.</p>
+        </article>
+
+        <!-- FDP / Workshop 10 -->
+        <article class="card conf-card" data-category="workshop">
+          <div>
+            <div class="lecture-meta">
+              <span class="index-badge highlight">FDP / Workshop</span>
+              <span class="timeline-date">29–30 January 2026</span>
+            </div>
+            <h3 class="conf-title">Two-Day Teacher Connect Programme under the Malaviya Mission Teacher Training Programme (MMTTP) of UGC</h3>
+            <p class="conf-event">Completed Faculty Training Programme</p>
+          </div>
+          <p class="conf-venue">Organised by MMTTP-UGC, Central University of Rajasthan in association with UGC and Ministry of Education, Government of India.</p>
+        </article>
+
+        <!-- FDP / Workshop 11 -->
+        <article class="card conf-card" data-category="workshop">
+          <div>
+            <div class="lecture-meta">
+              <span class="index-badge highlight">FDP / Workshop</span>
+              <span class="timeline-date">12 September 2025</span>
+            </div>
+            <h3 class="conf-title">Rashtriya Karmayogi – Large Scale Jan Seva Programme (RK-LSJSP)</h3>
+            <p class="conf-event">Completed Capacity Building Programme</p>
+          </div>
+          <p class="conf-venue">Provided by Capacity Building Commission with Knowledge Partner Illumine Knowledge Resources.</p>
+        </article>
+
+        <!-- FDP / Workshop 12 -->
+        <article class="card conf-card" data-category="workshop">
+          <div>
+            <div class="lecture-meta">
+              <span class="index-badge highlight">FDP / Workshop</span>
+              <span class="timeline-date">14–18 July 2025</span>
+            </div>
+            <h3 class="conf-title">Five-Day FDP on &ldquo;Outcome-Based Curriculum Design and Development&rdquo;</h3>
+            <p class="conf-event">Completed Faculty Development Programme</p>
+          </div>
+          <p class="conf-venue">Organised by Central University of Rajasthan in collaboration with NITTTR Bhopal.</p>
+        </article>
+
+        <!-- FDP / Workshop 13 -->
+        <article class="card conf-card" data-category="workshop">
+          <div>
+            <div class="lecture-meta">
+              <span class="index-badge highlight">FDP / Workshop</span>
+              <span class="timeline-date">7–9 March 2018</span>
+            </div>
+            <h3 class="conf-title">Certificate Program in &ldquo;Advance Panel Data and Time Series Models&rdquo;</h3>
+            <p class="conf-event">Participated in Specialized Econometrics Workshop</p>
+          </div>
+          <p class="conf-venue">Organised by Madras School of Economics, Chennai.</p>
+        </article>
+
+        <!-- FDP / Workshop 14 -->
+        <article class="card conf-card" data-category="workshop">
+          <div>
+            <div class="lecture-meta">
+              <span class="index-badge highlight">FDP / Workshop</span>
+              <span class="timeline-date">20–25 November 2017</span>
+            </div>
+            <h3 class="conf-title">Faculty Development Programme on &ldquo;Basics Econometrics and Timeseries Data Analysis&rdquo;</h3>
+            <p class="conf-event">Participated in Hands-on Sessions</p>
+          </div>
+          <p class="conf-venue">Jointly organised by Symbiosis School of Economics and The Indian Econometric Society (TIES).</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. TEACHING, ECONOMETRIC TOOLS & EDITORIAL SERVICE (#teaching)
+         ===================================================================== -->
+    <section id="teaching">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Instruction &amp; Editorial Service</p>
+          <h2 class="section-title">Teaching, Econometric Tools &amp; Editorial Service</h2>
         </div>
       </div>
 
-      <!-- Teaching Assistantships & Peer Review Service -->
-      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 shadow-sm">
-          <h3 class="font-serif text-lg font-semibold text-navy dark:text-white">
-            Teaching Assistantships
-          </h3>
-          <p class="text-xs font-medium text-amberaccent dark:text-amber-400 mt-1 mb-4">
-            Dept. of Economics, School of Management, Pondicherry University (2017–2020)
-          </p>
-          <ul id="ta-list" class="space-y-3 text-sm text-navy-muted dark:text-slate-300">
-            <!-- Populated from SITE_DATA.teaching.assistantships -->
-          </ul>
+      <div class="two-col-grid">
+        <!-- Courses Taught & Software -->
+        <div class="card">
+          <h3 class="subcard-title">Courses Taught</h3>
+          <div class="tag-cloud" style="margin-bottom: 1.5rem;">
+            <span class="pill-btn">Econometrics</span>
+            <span class="pill-btn">Macroeconomics</span>
+            <span class="pill-btn">Microeconomics</span>
+            <span class="pill-btn">Mathematics for Economic Analysis</span>
+            <span class="pill-btn">Business Mathematics and Statistics</span>
+            <span class="pill-btn">Personal Finance</span>
+            <span class="pill-btn">Time Series Econometrics</span>
+          </div>
+
+          <h3 class="subcard-title">Technical &amp; Econometric Software</h3>
+          <div class="tag-cloud">
+            <span class="soft-badge">EViews</span>
+            <span class="soft-badge">STATA</span>
+            <span class="soft-badge">R</span>
+            <span class="soft-badge">RATS</span>
+            <span class="soft-badge">OxMetrics</span>
+            <span class="soft-badge">MATLAB</span>
+            <span class="soft-badge">MS Office</span>
+          </div>
         </div>
 
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 shadow-sm">
-          <h3 class="font-serif text-lg font-semibold text-navy dark:text-white">
-            Peer Review Service
-          </h3>
-          <p class="text-xs font-medium text-amberaccent dark:text-amber-400 mt-1 mb-4">
-            Ad-hoc Referee for International Journals
-          </p>
-          <ul id="reviewer-list" class="space-y-3 text-sm text-navy-muted dark:text-slate-300">
-            <!-- Populated from SITE_DATA.peerReview -->
-          </ul>
+        <!-- Peer Reviewer Service -->
+        <div class="card">
+          <h3 class="subcard-title">Peer Reviewer Service</h3>
+          <div class="reviewer-item">
+            <em>Energy Science and Engineering</em>
+            <span class="index-badge highlight">Wiley</span>
+          </div>
+          <div class="reviewer-item">
+            <em>Economic Change and Restructuring</em>
+            <span class="index-badge highlight">Springer</span>
+          </div>
+          <div class="reviewer-item">
+            <em>International Journal of Emerging Markets</em>
+            <span class="index-badge highlight">Emerald</span>
+          </div>
+          <div class="reviewer-item" style="margin-bottom: 0;">
+            <em>Journal of Financial Economic Policy</em>
+            <span class="index-badge highlight">Emerald</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- 8. CONTACT SECTION                                                    -->
-    <!-- ===================================================================== -->
-    <section id="contact" class="scroll-mt-24">
-      <div class="border-b border-gray-200 dark:border-slate-800 pb-4">
-        <p class="text-xs font-semibold uppercase tracking-widest text-amberaccent dark:text-amber-400">Get in Touch</p>
-        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-navy dark:text-white mt-1">
-          Contact
-        </h2>
+    <!-- =====================================================================
+         9. CONTACT & FOOTER (#contact)
+         ===================================================================== -->
+    <section id="contact" style="margin-bottom: 1rem;">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Get in Touch</p>
+          <h2 class="section-title">Contact</h2>
+        </div>
       </div>
 
-      <div class="mt-6 p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-8">
-        <!-- Office Address -->
+      <div class="card two-col-grid">
         <div>
-          <h3 class="text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-3">
-            Office Address
-          </h3>
-          <address class="not-italic text-sm sm:text-base leading-relaxed text-navy-muted dark:text-slate-300">
-            <strong class="font-semibold text-navy dark:text-white block">Dr. Abdhut Deheri</strong>
+          <h3 class="subcard-title">Office Address</h3>
+          <address style="font-style: normal; font-size: 0.94rem; color: var(--text-body); line-height: 1.75;">
+            <strong style="color: var(--text-primary); display: block;">Dr. Abdhut Deheri</strong>
             Department of Economics, School of Social Sciences<br />
             Central University of Rajasthan<br />
             NH-8, Bandar Seendri<br />
-            Ajmer–305817, Rajasthan, India
+            Ajmer – 305817, Rajasthan, India
           </address>
         </div>
 
-        <!-- Emails & Phones -->
-        <div class="space-y-5">
-          <div>
-            <h3 class="text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-3">
-              Email Addresses
-            </h3>
-            <div class="space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-alabaster dark:bg-slate-800/70 border border-gray-200/80 dark:border-slate-700/70">
-                <a href="mailto:abdhut.deheri@curaj.ac.in" class="text-sm font-medium text-navy dark:text-amber-300 hover:underline break-all">
-                  abdhut.deheri@curaj.ac.in
-                </a>
-                <button
-                  type="button"
-                  onclick="copyText('abdhut.deheri@curaj.ac.in', 'Copied institutional email!')"
-                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-navy dark:text-slate-200 border border-gray-200 dark:border-slate-700 hover:border-amberaccent dark:hover:border-amber-400 transition-colors"
-                >
-                  Copy
-                </button>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-alabaster dark:bg-slate-800/70 border border-gray-200/80 dark:border-slate-700/70">
-                <a href="mailto:abdhutdeheri4@gmail.com" class="text-sm font-medium text-navy dark:text-amber-300 hover:underline break-all">
-                  abdhutdeheri4@gmail.com
-                </a>
-                <button
-                  type="button"
-                  onclick="copyText('abdhutdeheri4@gmail.com', 'Copied Gmail address!')"
-                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-navy dark:text-slate-200 border border-gray-200 dark:border-slate-700 hover:border-amberaccent dark:hover:border-amber-400 transition-colors"
-                >
-                  Copy
-                </button>
-              </div>
-            </div>
+        <div>
+          <h3 class="subcard-title">Email &amp; Telephone</h3>
+          <div class="contact-row">
+            <span><strong>Official Email:</strong> <a href="mailto:abdhut.deheri@curaj.ac.in" style="text-decoration: underline;">abdhut.deheri@curaj.ac.in</a></span>
+            <button type="button" class="action-btn" id="copy-email-btn">Copy Email</button>
           </div>
-
-          <div>
-            <h3 class="text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">
-              Phone
-            </h3>
-            <div class="space-y-1 text-sm text-navy-muted dark:text-slate-300 font-mono">
-              <p>+91 8903529094 <span class="font-sans text-xs text-slate-500 dark:text-slate-400">(WhatsApp / Official)</span></p>
-              <p>+91 8847880485</p>
-            </div>
+          <div class="contact-row">
+            <span><strong>Personal Email:</strong> <a href="mailto:abdhutdeheri4@gmail.com" style="text-decoration: underline;">abdhutdeheri4@gmail.com</a></span>
+          </div>
+          <div class="contact-row" style="margin-bottom: 0;">
+            <span><strong>Phone / WhatsApp:</strong> +91 8903529094 | +91 8847880485</span>
           </div>
         </div>
       </div>
@@ -619,1007 +1953,199 @@
 
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-gray-200 dark:border-slate-800 bg-white/70 dark:bg-slate-950 mt-12">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-      <p>&copy; <span id="current-year"></span> Dr. Abdhut Deheri &middot; Central University of Rajasthan</p>
-      <a href="#top" class="inline-flex items-center gap-1.5 font-semibold text-navy dark:text-amber-400 hover:underline">
-        Back to Top
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
-        </svg>
-      </a>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="footer-year">2026</span> Dr. Abdhut Deheri &bull; Central University of Rajasthan. All rights reserved.</p>
+      <a href="#about" style="font-weight: 600; color: var(--accent-amber);">Back to Top &uarr;</a>
     </div>
   </footer>
 
-  <!-- ======================================================================= -->
-  <!-- CENTRALIZED SITE DATA & INTERACTIVE SCRIPTS                             -->
-  <!-- ======================================================================= -->
+  <!-- =======================================================================
+       OPTIONAL INTERACTIVE ENHANCEMENTS (100% SAFE TRY/CATCH WRAPPED)
+       ======================================================================= -->
   <script>
-    /**
-     * =========================================================================
-     * SITE_DATA: EDIT YOUR WEBSITE CONTENT HERE!
-     * =========================================================================
-     * To add or update publications, PhD scholars, talks, or conferences on
-     * GitHub, simply edit the entries inside this object and commit changes.
-     */
-    const SITE_DATA = {
-      profileLinks: [
-        { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=hFIBzu0AAAAJ&hl=en' },
-        { label: 'CURAJ Faculty Page', url: 'https://www.curaj.ac.in/faculty/abdhut-deheri' },
-        { label: 'ORCID: 0000-0002-2536-7525', url: 'https://orcid.org/0000-0002-2536-7525' },
-        { label: 'Scopus: 57328467400', url: 'https://www.scopus.com/authid/detail.uri?authorId=57328467400' },
-        { label: 'Vidwan: 337570', url: 'https://vidwan.inflibnet.ac.in/profile/337570' },
-        { label: 'ResearcherID: ABF-9408-2022', url: 'https://www.webofscience.com/wos/author/record/ABF-9408-2022' }
-      ],
-
-      researchInterests: [
-        'Macroeconomic Policies & Issues',
-        'Monetary Economics',
-        'International Trade',
-        'Public Finance',
-        'International Finance',
-        'Energy Economics'
-      ],
-
-      employment: [
-        {
-          period: 'May 2025 – Present',
-          role: 'Assistant Professor of Economics',
-          department: 'Department of Economics, School of Social Sciences',
-          institution: 'Central University of Rajasthan, Ajmer, Rajasthan, India'
-        },
-        {
-          period: 'Jan 2023 – May 2025',
-          role: 'Assistant Professor of Economics',
-          department: 'Department of Social Sciences, School of Social Sciences and Languages',
-          institution: 'Vellore Institute of Technology (VIT), Vellore, Tamil Nadu, India'
-        }
-      ],
-
-      education: [
-        {
-          period: '2017 – 2024',
-          degree: 'Ph.D. in Economics',
-          institution: 'Department of Economics, Pondicherry University',
-          details: 'Supervisor: Prof. M. Ramachandran. Thesis: "Three Empirical Issues in Macroeconomics".'
-        },
-        {
-          period: '2015 – 2017',
-          degree: 'M.A. in Applied Economics',
-          institution: 'Department of Economics, Pondicherry University',
-          details: 'CGPA: 9.36 (First Class with Distinction). Dissertation: "The Long Run Effect of Fiscal Variables on Output in India" (Supervisor: Prof. M. Ramachandran).'
-        },
-        {
-          period: '2015 – 2016',
-          degree: 'PG Diploma in Foreign Trade',
-          institution: 'Department of International Business, Pondicherry University',
-          details: '64.50% (First Class).'
-        },
-        {
-          period: '2012 – 2015',
-          degree: 'B.A. in Economics (Hons)',
-          institution: 'Panchayat College, Bargarh (Sambalpur University, Burla)',
-          details: '62.44% (First Class Honours with Distinction).'
-        }
-      ],
-
-      achievements: [
-        'Qualified UGC-National Eligibility Test (NET) and Junior Research Fellowship (JRF) (Lectureship & JRF), 2019.',
-        'Recipient of UGC University Rank Holder Fellowship for securing 1st Rank in B.A. Economics (2015–2017).',
-        '1st Rank in B.A. Economics (Hons), Sambalpur University (2015).'
-      ],
-
-      // ALL 11 PEER-REVIEWED PUBLICATIONS FROM SEPTEMBER 2026 CV
-      publications: [
-        {
-          id: 1,
-          year: 2026,
-          title: 'Is the relationship between remittances and financial development in India nonlinear?',
-          authors: 'Abdhut Deheri & Sharvadharshi Ketharinath',
-          journal: 'Economic Change and Restructuring',
-          details: 'Vol. 59',
-          badges: ['Springer Nature', 'ABDC-B', 'Scopus-Q1', 'WoS-Q1', 'SSCI', 'IF: 3.8'],
-          isQ1OrSSCI: true,
-          link: 'https://doi.org/10.1007/s10644-026-10043-3',
-          linkLabel: 'DOI',
-          bibtex: `@article{deheri2026remittances,
-  author  = {Deheri, Abdhut and Ketharinath, Sharvadharshi},
-  title   = {Is the relationship between remittances and financial development in India nonlinear?},
-  journal = {Economic Change and Restructuring},
-  year    = {2026},
-  volume  = {59},
-  doi     = {10.1007/s10644-026-10043-3}
-}`
-        },
-        {
-          id: 2,
-          year: 2026,
-          title: 'On the asymmetric effects of geopolitical risks on investment in India',
-          authors: 'Abdhut Deheri & Stefy Carmel',
-          journal: 'Journal of Financial Economic Policy',
-          details: 'June 2026',
-          badges: ['Emerald', 'ABDC-B', 'Scopus-Q1', 'WoS-Q1', 'IF: 2.8'],
-          isQ1OrSSCI: true,
-          link: 'https://doi.org/10.1108/JFEP-10-2025-0463',
-          linkLabel: 'DOI',
-          bibtex: `@article{deheri2026geopolitical,
-  author  = {Deheri, Abdhut and Carmel, Stefy},
-  title   = {On the asymmetric effects of geopolitical risks on investment in India},
-  journal = {Journal of Financial Economic Policy},
-  year    = {2026},
-  doi     = {10.1108/JFEP-10-2025-0463}
-}`
-        },
-        {
-          id: 3,
-          year: 2024,
-          title: 'On the Long-run Sustainability of Current Account Deficits in India: Some Insights from Linear and Non-linear Cointegration Tests',
-          authors: 'Abdhut Deheri',
-          journal: 'The Indian Economic Journal',
-          details: '72(4), 585–601',
-          badges: ['SAGE', 'ABDC-B', 'UGC Care Group I'],
-          isQ1OrSSCI: false,
-          link: 'https://doi.org/10.1177/00194662241238491',
-          linkLabel: 'DOI',
-          bibtex: `@article{deheri2024cad,
-  author  = {Deheri, Abdhut},
-  title   = {On the Long-run Sustainability of Current Account Deficits in India: Some Insights from Linear and Non-linear Cointegration Tests},
-  journal = {The Indian Economic Journal},
-  year    = {2024},
-  volume  = {72},
-  number  = {4},
-  pages   = {585--601},
-  doi     = {10.1177/00194662241238491}
-}`
-        },
-        {
-          id: 4,
-          year: 2024,
-          title: 'Understanding Corruption in India: Determinants, Nonlinear Dynamics, and Policy Implications',
-          authors: 'Abdhut Deheri, Kumar Shaurav & Badri Nath Narayan',
-          journal: 'International Journal of Emerging Markets',
-          details: '2024',
-          badges: ['Emerald', 'ABDC-B', 'Scopus-Q2', 'SSCI'],
-          isQ1OrSSCI: true,
-          link: 'https://doi.org/10.1108/IJOEM-08-2023-1273',
-          linkLabel: 'DOI',
-          bibtex: `@article{deheri2024corruption,
-  author  = {Deheri, Abdhut and Shaurav, Kumar and Narayan, Badri Nath},
-  title   = {Understanding Corruption in India: Determinants, Nonlinear Dynamics, and Policy Implications},
-  journal = {International Journal of Emerging Markets},
-  year    = {2024},
-  doi     = {10.1108/IJOEM-08-2023-1273}
-}`
-        },
-        {
-          id: 5,
-          year: 2024,
-          title: 'Do fluctuations in global crude oil prices have an asymmetric effect on oil product pricing in India?',
-          authors: 'Abdhut Deheri & Stefy Carmel',
-          journal: 'Economic Change and Restructuring',
-          details: '57(1), 1–22',
-          badges: ['Springer Nature', 'ABDC-B', 'Scopus-Q2', 'SSCI'],
-          isQ1OrSSCI: true,
-          link: 'https://doi.org/10.1007/s10644-024-09599-9',
-          linkLabel: 'DOI',
-          bibtex: `@article{deheri2024crudeoil,
-  author  = {Deheri, Abdhut and Carmel, Stefy},
-  title   = {Do fluctuations in global crude oil prices have an asymmetric effect on oil product pricing in India?},
-  journal = {Economic Change and Restructuring},
-  year    = {2024},
-  volume  = {57},
-  number  = {1},
-  pages   = {1--22},
-  doi     = {10.1007/s10644-024-09599-9}
-}`
-        },
-        {
-          id: 6,
-          year: 2024,
-          title: "The Impact of Global Oil Market Shocks on India's Merchandise Trade Balances",
-          authors: 'Abdhut Deheri & Sunit Kumar Sahu',
-          journal: 'Energy Research Letters',
-          details: '4 (Early View)',
-          badges: ['Scopus-Q1'],
-          isQ1OrSSCI: true,
-          link: 'https://doi.org/10.46557/001c.77528',
-          linkLabel: 'DOI',
-          bibtex: `@article{deheri2024trade,
-  author  = {Deheri, Abdhut and Sahu, Sunit Kumar},
-  title   = {The Impact of Global Oil Market Shocks on India's Merchandise Trade Balances},
-  journal = {Energy Research Letters},
-  year    = {2024},
-  volume  = {4},
-  doi     = {10.46557/001c.77528}
-}`
-        },
-        {
-          id: 7,
-          year: 2023,
-          title: 'The Nexus between Inflation and Inflation Uncertainty in India: Evidence from CPI data',
-          authors: 'Abdhut Deheri',
-          journal: 'Asian Economics Letters',
-          details: '4 (Early View)',
-          badges: ['Peer-Reviewed'],
-          isQ1OrSSCI: false,
-          link: 'https://doi.org/10.46557/001c.74558',
-          linkLabel: 'DOI',
-          bibtex: `@article{deheri2023inflation,
-  author  = {Deheri, Abdhut},
-  title   = {The Nexus between Inflation and Inflation Uncertainty in India: Evidence from CPI data},
-  journal = {Asian Economics Letters},
-  year    = {2023},
-  volume  = {4},
-  doi     = {10.46557/001c.74558}
-}`
-        },
-        {
-          id: 8,
-          year: 2023,
-          title: 'Does Indian economy asymmetrically respond to oil shocks?',
-          authors: 'Abdhut Deheri & M. Ramachandran',
-          journal: 'The Journal of Economic Asymmetries',
-          details: '27, e00299',
-          badges: ['Elsevier', 'ABDC-B', 'Scopus-Q1'],
-          isQ1OrSSCI: true,
-          link: 'https://doi.org/10.1016/j.jeca.2023.e00299',
-          linkLabel: 'DOI',
-          bibtex: `@article{deheri2023oilshocks,
-  author  = {Deheri, Abdhut and Ramachandran, M.},
-  title   = {Does Indian economy asymmetrically respond to oil shocks?},
-  journal = {The Journal of Economic Asymmetries},
-  year    = {2023},
-  volume  = {27},
-  pages   = {e00299},
-  doi     = {10.1016/j.jeca.2023.e00299}
-}`
-        },
-        {
-          id: 9,
-          year: 2022,
-          title: 'The Nexus between Remittance Inflows and Financial Development in India: Substitutes or Complements?',
-          authors: 'Abdhut Deheri',
-          journal: 'The Indian Economic Journal',
-          details: '70(4), 597–614',
-          badges: ['SAGE', 'ABDC-B', 'UGC Care Group I'],
-          isQ1OrSSCI: false,
-          link: 'https://doi.org/10.1177/00194662221118313',
-          linkLabel: 'DOI',
-          bibtex: `@article{deheri2022remittances,
-  author  = {Deheri, Abdhut},
-  title   = {The Nexus between Remittance Inflows and Financial Development in India: Substitutes or Complements?},
-  journal = {The Indian Economic Journal},
-  year    = {2022},
-  volume  = {70},
-  number  = {4},
-  pages   = {597--614},
-  doi     = {10.1177/00194662221118313}
-}`
-        },
-        {
-          id: 10,
-          year: 2022,
-          title: 'Assessing the Long-run Sustainability of Public Debt and Fiscal Deficit in India',
-          authors: 'Abdhut Deheri & Ajit Nag',
-          journal: 'Global Journal of Emerging Market Economies',
-          details: '15(3), 313–329',
-          badges: ['SAGE', 'Scopus-Q2', 'UGC Care Group II'],
-          isQ1OrSSCI: false,
-          link: 'https://doi.org/10.1177/09749101221113881',
-          linkLabel: 'DOI',
-          bibtex: `@article{deheri2022fiscal,
-  author  = {Deheri, Abdhut and Nag, Ajit},
-  title   = {Assessing the Long-run Sustainability of Public Debt and Fiscal Deficit in India},
-  journal = {Global Journal of Emerging Market Economies},
-  year    = {2022},
-      // =========================================================================
-      // CURRENT PhD SCHOLARS UNDER SUPERVISION (CURAJ)
-      // How to update dissertation titles later:
-      // Simply update the `topic` field (and `status` once RDC/proposal is
-      // approved) for any scholar below and commit your changes on GitHub.
-      // =========================================================================
-      scholars: [
-        {
-          name: 'Ms. Priya Rani',
-          initials: 'PR',
-          role: 'Ph.D. Research Scholar',
-          affiliation: 'Department of Economics, Central University of Rajasthan',
-          period: '2026 – Present',
-          status: 'Coursework & Proposal Stage',
-          topic: 'Empirical Macroeconomics & Monetary Policy',
-          tags: ['Empirical Macroeconomics', 'Monetary Policy']
-        },
-        {
-          name: 'Ms. Kashish Gupta',
-          initials: 'KG',
-          role: 'Ph.D. Research Scholar',
-          affiliation: 'Department of Economics, Central University of Rajasthan',
-          period: '2026 – Present',
-          status: 'Coursework & Proposal Stage',
-          topic: 'Financial Economics & Macroeconomic Dynamics',
-          tags: ['Financial Economics', 'Macroeconomic Dynamics']
-        },
-        {
-          name: 'Mr. Alok Singh',
-          initials: 'AS',
-          role: 'Ph.D. Research Scholar',
-          affiliation: 'Department of Economics, Central University of Rajasthan',
-          period: '2026 – Present',
-          status: 'Coursework & Proposal Stage',
-          topic: 'International Trade & Public Finance',
-          tags: ['International Trade', 'Public Finance']
-        },
-        {
-          name: 'Mr. Sarthak Chaturvedi',
-          initials: 'SC',
-          role: 'Ph.D. Research Scholar',
-          affiliation: 'Department of Economics, Central University of Rajasthan',
-          period: '2026 – Present',
-          status: 'Coursework & Proposal Stage',
-          topic: 'Energy Economics & Macroeconomic Policy',
-          tags: ['Energy Economics', 'Macroeconomic Policy']
-        }
-      ],
-
-      // INVITED LECTURES & TALKS DELIVERED
-      lectures: [
-        {
-          date: '6–8 Oct 2026',
-          category: 'Resource Person',
-          title: 'Expert Sessions on "Research Methodology"',
-          event: 'Seven-Day Online Faculty Development Programme (FDP) on "Research Methodology & Teaching Transformation: Innovation and Technology" (6–13 October 2026)',
-          details: 'Conducted expert sessions sharing expertise in applied econometrics, macroeconomics, research methods, and analytical techniques.',
-          venue: 'Research & Publication Cell, Arihant College, Indore'
-        },
-        {
-          date: '22–23 Aug 2025',
-          category: 'Invited Speaker',
-          title: 'Empowering Minds, Empowering Women: Advancing SDG 4 and 5 for Viksit Bharat',
-          event: 'Two-Day National Seminar on "Advancing Sustainable Development Goals 4 and 5 for Viksit Bharat"',
-          details: '',
-          venue: 'Department of Economics, Laxminarayan College, Jharsuguda, Odisha, India'
-        }
-      ],
-
-      // ALL 14 CONFERENCES (9) & FDPs/WORKSHOPS (5) FROM CV
-      conferencesAndWorkshops: [
-        // Conferences (9)
-        {
-          date: '27–28 Mar 2026',
-          category: 'conference',
-          title: 'Inflation Expectations and the Efficacy of Monetary Policy in India',
-          event: 'Conference on Emerging Trends in Economics and Finance',
-          venue: 'IIT Goa & BITS Pilani K K Birla Goa Campus',
-          role: 'Paper Presenter'
-        },
-        {
-          date: '19 Dec 2025',
-          category: 'conference',
-          title: 'On the Asymmetric Effects of Geopolitical Risks on Investment in India',
-          event: 'Emerging Market Finance & Trade Inaugural India Conference on Trade Wars, Economic Growth, and Financial Stability',
-          venue: 'IIT Bombay, Mumbai',
-          role: 'Paper Presenter'
-        },
-        {
-          date: '12–13 Dec 2024',
-          category: 'conference',
-          title: 'The Impact of Uncertainty Shocks on Macroeconomic Variables in Emerging Economies: A Time-varying Analysis',
-          event: '9th International Conference on Empirical Issues in International Trade & Finance (EIITF)',
-          venue: 'IIFT Kolkata Campus',
-          role: 'Paper Presenter'
-        },
-        {
-          date: '4–6 Jan 2023',
-          category: 'conference',
-          title: 'Does Indian economy asymmetrically respond to oil shock? (with Prof. M. Ramachandran)',
-          event: '57th Annual Conference of The Indian Econometric Society (TIES)',
-          venue: 'University of Hyderabad, Hyderabad',
-          role: 'Paper Presenter'
-        },
-        {
-          date: '21–23 Dec 2022',
-          category: 'conference',
-          title: 'The Impact of Financial Development and Globalization on Income Inequality in India (with Sunit Kumar Sahu)',
-          event: 'IndiaLics International Conference',
-          venue: 'School of Humanities and Social Sciences, IIT Indore',
-          role: 'Paper Presenter'
-        },
-        {
-          date: '16–17 Dec 2021',
-          category: 'conference',
-          title: 'The Nexus between Remittance Inflows and Financial Development in India: Substitutes or Complements?',
-          event: '7th International Conference on Empirical Issues in International Trade & Finance (EIITF)',
-          venue: 'IIFT Kolkata Campus (Virtual Mode)',
-          role: 'Paper Presenter'
-        },
-        {
-          date: '19–20 Nov 2021',
-          category: 'conference',
-          title: "Is India's Current Account Deficit Sustainable? Some Insights From Linear and Nonlinear Tests",
-          event: '3rd Rajagiri Conference on Economics and Finance',
-          venue: 'Rajagiri Business School & RCSS Kochi (with TIES & Waikato Management School, NZ)',
-          role: 'Paper Presenter'
-        },
-        {
-          date: '8–10 Jan 2020',
-          category: 'conference',
-          title: 'The Impact of Uncertainty Shocks on Indian economy (with Prof. M. Ramachandran)',
-          event: '56th Annual Conference of The Indian Econometric Society (TIES)',
-          venue: 'Madurai Kamaraj University, Madurai, Tamil Nadu',
-          role: 'Paper Presenter'
-        },
-        {
-          date: '2018',
-          category: 'conference',
-          title: 'The Macroeconomic Impact of Oil Price Shocks (with Prof. M. Ramachandran)',
-          event: '54th Annual Conference of The Indian Econometric Society (TIES)',
-          venue: 'Shri Mata Vaishno Devi University, Katra, J&K',
-          role: 'Paper Presenter'
-        },
-        // FDPs & Workshops (5)
-        {
-          date: '29–30 Jan 2026',
-          category: 'fdp-workshop',
-          title: 'Two-Day Teacher Connect Programme under MMTTP-UGC',
-          event: 'Malaviya Mission Teacher Training Programme (MMTTP)',
-          venue: 'Central University of Rajasthan with UGC & Ministry of Education, Govt. of India',
-          role: 'Completed'
-        },
-        {
-          date: '12 Sep 2025',
-          category: 'fdp-workshop',
-          title: 'Rashtriya Karmayogi – Large Scale Jan Seva Programme (RK-LSJSP)',
-          event: 'Capacity Building Programme',
-          venue: 'Capacity Building Commission & Illumine Knowledge Resources',
-          role: 'Completed'
-        },
-        {
-          date: '14–18 Jul 2025',
-          category: 'fdp-workshop',
-          title: 'Five-Day FDP on "Outcome-Based Curriculum Design and Development"',
-          event: 'Faculty Development Programme',
-          venue: 'Central University of Rajasthan in collaboration with NITTTR Bhopal',
-          role: 'Completed'
-        },
-        {
-          date: '7–9 Mar 2018',
-          category: 'fdp-workshop',
-          title: 'Certificate Program in "Advance Panel Data and Time Series Models"',
-          event: 'Specialized Econometrics Workshop',
-          venue: 'Madras School of Economics, Chennai',
-          role: 'Participant'
-        },
-        {
-          date: '20–25 Nov 2017',
-          category: 'fdp-workshop',
-          title: 'Hands-on FDP on "Basics Econometrics and Timeseries Data Analysis"',
-          event: 'Faculty Development Programme',
-          venue: 'Symbiosis School of Economics & The Indian Econometric Society',
-          role: 'Hands-on Session'
-        }
-      ],
-
-      teaching: {
-        coursesTaught: [
-          'Macroeconomics',
-          'Econometrics',
-          'Microeconomics',
-          'Mathematics for Economic Analysis',
-          'Business Mathematics and Statistics',
-          'Personal Finance'
-        ],
-        interests: [
-          'Econometrics',
-          'Macroeconomics',
-          'Microeconomics',
-          'International Trade',
-          'Public Finance',
-          'Mathematical Economics',
-          'Statistics'
-        ],
-        assistantships: [
-          { course: 'Time Series Econometrics (PG)', period: 'Nov 2019 – May 2020' },
-          { course: 'Macroeconomics-II (PG)', period: '3 Semesters (Nov 2017 – May 2020)' },
-          { course: 'Macroeconomics-I (PG)', period: '3 Semesters (Jul 2017 – Nov 2019)' }
-        ]
-      },
-
-      software: ['EViews', 'STATA', 'R', 'MATLAB', 'RATS', 'OxMetrics', 'MS Office'],
-
-      peerReview: [
-        { journal: 'Energy Science and Engineering', publisher: 'Wiley' },
-        { journal: 'Economic Change and Restructuring', publisher: 'Springer' },
-        { journal: 'International Journal of Emerging Markets', publisher: 'Emerald' },
-        { journal: 'Journal of Financial Economic Policy', publisher: 'Emerald' }
-      ]
-    };
-
-    // =========================================================================
-    // UTILITY: IFRAME-SAFE CLIPBOARD COPY & TOAST NOTIFICATION
-    // =========================================================================
-    let toastTimeout;
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toast-message');
-      toastMsg.textContent = message;
-      toast.classList.remove('opacity-0', 'translate-y-2');
-      toast.classList.add('opacity-100', 'translate-y-0');
-
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2400);
-    }
-
-    function copyText(text, successMsg) {
-      try {
-        const textarea = document.createElement('textarea');
-        textarea.value = text;
-        textarea.setAttribute('readonly', '');
-        textarea.style.position = 'fixed';
-        textarea.style.left = '-9999px';
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
-        showToast(successMsg || 'Copied to clipboard!');
-      } catch (err) {
-        showToast('Unable to copy automatically.');
-      }
-    }
-
-    // =========================================================================
-    // RENDER FUNCTIONS
-    // =========================================================================
-    function renderHeroExtras() {
-      document.getElementById('profile-links-container').innerHTML = SITE_DATA.profileLinks
-        .map(
-          (item) => `
-          <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-alabaster dark:bg-slate-800 text-navy dark:text-slate-100 border border-gray-200 dark:border-slate-700 hover:border-amberaccent dark:hover:border-amber-400 transition-colors">
-            <span>${item.label}</span>
-            <svg class="w-3 h-3 text-amberaccent dark:text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
-          </a>`
-        )
-        .join('');
-
-      document.getElementById('research-interests-container').innerHTML = SITE_DATA.researchInterests
-        .map(
-          (interest) => `
-          <span class="px-3 py-1 rounded-full text-xs font-medium bg-alabaster dark:bg-slate-800 text-navy-muted dark:text-slate-300 border border-gray-200 dark:border-slate-700">
-            ${interest}
-          </span>`
-        )
-        .join('');
-    }
-
-    function renderBackground() {
-      document.getElementById('employment-list').innerHTML = SITE_DATA.employment
-        .map(
-          (job) => `
-          <li class="ml-5">
-            <span class="absolute -left-[7px] mt-1.5 w-3 h-3 rounded-full bg-amberaccent dark:bg-amber-400 ring-4 ring-white dark:ring-slate-900"></span>
-            <span class="font-mono text-xs font-semibold text-amberaccent dark:text-amber-400">${job.period}</span>
-            <h4 class="font-serif text-base font-semibold text-navy dark:text-white mt-0.5">${job.role}</h4>
-            <p class="text-sm text-navy-muted dark:text-slate-300">${job.department}</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${job.institution}</p>
-          </li>`
-        )
-        .join('');
-
-      document.getElementById('achievements-list').innerHTML = SITE_DATA.achievements
-        .map(
-          (ach) => `
-          <li class="flex items-start gap-2.5">
-            <svg class="w-4 h-4 text-amberaccent dark:text-amber-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-            </svg>
-            <span>${ach}</span>
-          </li>`
-        )
-        .join('');
-
-      document.getElementById('education-list').innerHTML = SITE_DATA.education
-        .map(
-          (edu) => `
-          <li class="ml-5">
-            <span class="absolute -left-[7px] mt-1.5 w-3 h-3 rounded-full bg-navy dark:bg-amber-400 ring-4 ring-white dark:ring-slate-900"></span>
-            <span class="font-mono text-xs font-semibold text-amberaccent dark:text-amber-400">${edu.period}</span>
-            <h4 class="font-serif text-base font-semibold text-navy dark:text-white mt-0.5">${edu.degree}</h4>
-            <p class="text-sm font-medium text-navy-muted dark:text-slate-300">${edu.institution}</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">${edu.details}</p>
-          </li>`
-        )
-        .join('');
-    }
-
-    // Publications state & render
-    let activePubFilter = 'all';
-    let pubSearchQuery = '';
-
-    function highlightSelf(authors) {
-      return authors.replace(
-        /(Abdhut Deheri)/g,
-        '<strong class="font-semibold text-navy dark:text-white">$1</strong>'
-      );
-    }
-
-    function renderPublications() {
-      const listEl = document.getElementById('publications-list');
-      const countEl = document.getElementById('pub-count');
-      const emptyEl = document.getElementById('pub-empty-state');
-      const q = pubSearchQuery.trim().toLowerCase();
-
-      const filtered = SITE_DATA.publications.filter((pub) => {
-        let matchesFilter = true;
-        if (activePubFilter === '2025-2026') matchesFilter = pub.year >= 2025;
-        else if (activePubFilter === '2023-2024') matchesFilter = pub.year === 2023 || pub.year === 2024;
-        else if (activePubFilter === '2021-2022') matchesFilter = pub.year <= 2022;
-        else if (activePubFilter === 'q1-ssci') matchesFilter = pub.isQ1OrSSCI;
-
-        const matchesSearch =
-          !q ||
-          pub.title.toLowerCase().includes(q) ||
-          pub.authors.toLowerCase().includes(q) ||
-          pub.journal.toLowerCase().includes(q) ||
-          pub.badges.some((b) => b.toLowerCase().includes(q)) ||
-          String(pub.year).includes(q);
-
-        return matchesFilter && matchesSearch;
-      });
-
-      countEl.textContent = `Showing ${filtered.length} of ${SITE_DATA.publications.length} publications`;
-
-      if (filtered.length === 0) {
-        listEl.innerHTML = '';
-        emptyEl.classList.remove('hidden');
-        return;
-      }
-
-      emptyEl.classList.add('hidden');
-      listEl.innerHTML = filtered
-        .map((pub) => {
-          const badgesHtml = pub.badges
-            .map((badge) => {
-              const isHighlight = badge.includes('Q1') || badge.includes('SSCI') || badge.includes('IF:');
-              const cls = isHighlight
-                ? 'bg-amberaccent/10 dark:bg-amber-500/15 text-amberaccent dark:text-amber-300 border-amberaccent/20 dark:border-amber-500/30'
-                : 'bg-alabaster dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-gray-200 dark:border-slate-700';
-              return `<span class="px-2 py-0.5 rounded-md font-mono text-[11px] font-medium border ${cls}">${badge}</span>`;
-            })
-            .join('');
-
-          return `
-            <article class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-amberaccent/40 dark:hover:border-slate-700 shadow-sm transition-all">
-              <div class="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-5">
-                <div class="shrink-0">
-                  <span class="inline-block px-2.5 py-1 rounded-lg font-mono text-xs font-semibold bg-navy text-white dark:bg-slate-800 dark:text-amber-300">
-                    ${pub.year}
-                  </span>
-                </div>
-                <div class="flex-1 min-w-0">
-                  <h3 class="font-serif text-base sm:text-lg font-semibold text-navy dark:text-white leading-snug">
-                    ${pub.title}
-                  </h3>
-                  <p class="mt-1.5 text-sm text-navy-muted dark:text-slate-300">
-                    ${highlightSelf(pub.authors)}
-                  </p>
-                  <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                    <span class="italic text-navy dark:text-slate-200">${pub.journal}</span>${pub.details ? `, ${pub.details}` : ''}.
-                  </p>
-                  <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex flex-wrap items-center gap-1.5">${badgesHtml}</div>
-                    <div class="flex flex-wrap items-center gap-2">
-                      <a href="${pub.link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-navy dark:text-amber-300 bg-navy/5 dark:bg-amber-500/10 border border-navy/15 dark:border-amber-500/25 hover:bg-navy hover:text-white dark:hover:bg-amber-500 dark:hover:text-slate-950 transition-colors">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                        </svg>
-                        ${pub.linkLabel}
-                      </a>
-                      <button
-                        type="button"
-                        data-bibtex-id="${pub.id}"
-                        class="copy-bibtex-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 bg-alabaster dark:bg-slate-800 border border-gray-200 dark:border-slate-700 hover:border-navy dark:hover:border-amber-400 transition-colors"
-                      >
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                        </svg>
-                        Copy BibTeX
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>`;
-        })
-        .join('');
-    }
-
-    function renderScholars() {
-      document.getElementById('scholars-grid').innerHTML = SITE_DATA.scholars
-        .map(
-          (scholar) => `
-          <article class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-amberaccent/40 dark:hover:border-slate-700 shadow-sm flex flex-col justify-between transition-all">
-            <div>
-              <div class="flex items-center justify-between gap-3 mb-4">
-                <div class="w-11 h-11 rounded-full bg-navy/10 dark:bg-slate-800 text-navy dark:text-amber-300 font-serif font-bold text-sm flex items-center justify-center border border-navy/15 dark:border-slate-700">
-                  ${scholar.initials}
-                </div>
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/25">
-                  ${scholar.status}
-                </span>
-              </div>
-              <h3 class="font-serif text-lg font-semibold text-navy dark:text-white leading-snug">
-                ${scholar.name}
-              </h3>
-              <p class="mt-1 text-xs font-medium text-navy-muted dark:text-slate-300">
-                ${scholar.role} &middot; <span class="font-mono text-amberaccent dark:text-amber-400">${scholar.period}</span>
-              </p>
-              <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                ${scholar.affiliation}
-              </p>
-              <div class="mt-4 pt-3 border-t border-gray-100 dark:border-slate-800/80">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-1">
-                  Research Area
-                </span>
-                <p class="text-sm font-medium text-navy-muted dark:text-slate-200 leading-relaxed">
-                  ${scholar.topic}
-                </p>
-              </div>
-            </div>
-            <div class="mt-4 pt-3 border-t border-gray-100 dark:border-slate-800 flex flex-wrap gap-1.5">
-              ${scholar.tags
-                .map(
-                  (tag) =>
-                    `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-alabaster dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-gray-200/80 dark:border-slate-700">${tag}</span>`
-                )
-                .join('')}
-            </div>
-          </article>`
-        )
-        .join('');
-    }
-
-    function renderLectures() {
-      document.getElementById('lectures-list').innerHTML = SITE_DATA.lectures
-        .map(
-          (item) => `
-          <li class="ml-6">
-            <span class="absolute -left-[9px] mt-1.5 w-4 h-4 rounded-full bg-amberaccent dark:bg-amber-400 ring-4 ring-alabaster dark:ring-slate-950"></span>
-            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 shadow-sm">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-amberaccent/10 dark:bg-amber-500/15 text-amberaccent dark:text-amber-300">
-                  ${item.category}
-                </span>
-                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
-                  ${item.date}
-                </span>
-              </div>
-              <h3 class="font-serif text-base sm:text-lg font-semibold text-navy dark:text-white">
-                ${item.title}
-              </h3>
-              <p class="mt-1 text-sm font-medium text-navy-muted dark:text-slate-200">
-                ${item.event}
-              </p>
-              ${item.details ? `<p class="mt-1 text-sm text-navy-muted dark:text-slate-300">${item.details}</p>` : ''}
-              <p class="mt-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
-                ${item.venue}
-              </p>
-            </div>
-          </li>`
-        )
-        .join('');
-    }
-
-    let activeConfFilter = 'all';
-    function renderConferences() {
-      const filtered = SITE_DATA.conferencesAndWorkshops.filter(
-        (item) => activeConfFilter === 'all' || item.category === activeConfFilter
-      );
-
-      document.getElementById('conferences-list').innerHTML = filtered
-        .map((item) => {
-          const isFdp = item.category === 'fdp-workshop';
-          const badgeCls = isFdp
-            ? 'bg-amberaccent/10 dark:bg-amber-500/15 text-amberaccent dark:text-amber-300'
-            : 'bg-navy/10 dark:bg-slate-800 text-navy dark:text-slate-200';
-          const badgeText = isFdp ? 'FDP / Workshop' : 'Conference';
-
-          return `
-            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-2.5">
-                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold ${badgeCls}">
-                    ${badgeText}
-                  </span>
-                  <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
-                    ${item.date}
-                  </span>
-                </div>
-                <h3 class="font-serif text-base font-semibold text-navy dark:text-white leading-snug">
-                  ${item.title}
-                </h3>
-                <p class="mt-1.5 text-xs font-medium text-navy-muted dark:text-slate-300">
-                  ${item.event}
-                </p>
-                <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                  ${item.venue}
-                </p>
-              </div>
-              <div class="mt-4 pt-3 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between text-xs">
-                <span class="text-slate-400 dark:text-slate-500 uppercase tracking-wider font-semibold">Role</span>
-                <span class="font-semibold text-amberaccent dark:text-amber-400">${item.role}</span>
-              </div>
-            </div>`;
-        })
-        .join('');
-    }
-
-    function renderTeachingAndService() {
-      document.getElementById('courses-taught-list').innerHTML = SITE_DATA.teaching.coursesTaught
-        .map(
-          (course) => `
-          <li class="flex items-start gap-2.5">
-            <span class="mt-2 w-1.5 h-1.5 rounded-full bg-amberaccent dark:bg-amber-400 shrink-0"></span>
-            <span>${course}</span>
-          </li>`
-        )
-        .join('');
-
-      document.getElementById('teaching-interests-container').innerHTML = SITE_DATA.teaching.interests
-        .map(
-          (item) => `
-          <span class="px-3 py-1 rounded-full text-xs font-medium bg-alabaster dark:bg-slate-800 text-navy-muted dark:text-slate-300 border border-gray-200 dark:border-slate-700">
-            ${item}
-          </span>`
-        )
-        .join('');
-
-      document.getElementById('software-strip').innerHTML = SITE_DATA.software
-        .map(
-          (tool) => `
-          <span class="px-3 py-1.5 rounded-xl font-mono text-xs font-semibold bg-navy/5 dark:bg-slate-800 text-navy dark:text-amber-300 border border-navy/10 dark:border-slate-700">
-            ${tool}
-          </span>`
-        )
-        .join('');
-
-      document.getElementById('ta-list').innerHTML = SITE_DATA.teaching.assistantships
-        .map(
-          (ta) => `
-          <li class="p-3 rounded-xl bg-alabaster dark:bg-slate-800/70 border border-gray-200/80 dark:border-slate-700/70 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <span class="font-medium text-navy dark:text-white">${ta.course}</span>
-            <span class="font-mono text-xs text-slate-500 dark:text-slate-400">${ta.period}</span>
-          </li>`
-        )
-        .join('');
-
-      document.getElementById('reviewer-list').innerHTML = SITE_DATA.peerReview
-        .map(
-          (rev) => `
-          <li class="flex items-start justify-between gap-3 p-3 rounded-xl bg-alabaster dark:bg-slate-800/70 border border-gray-200/80 dark:border-slate-700/70">
-            <span class="italic font-medium text-navy dark:text-white">${rev.journal}</span>
-            <span class="font-mono text-xs text-amberaccent dark:text-amber-400 shrink-0">${rev.publisher}</span>
-          </li>`
-        )
-        .join('');
-    }
-
-    // =========================================================================
-    // INITIALIZATION & EVENT LISTENERS
-    // =========================================================================
-    document.addEventListener('DOMContentLoaded', () => {
-      renderHeroExtras();
-      renderBackground();
-      renderPublications();
-      renderScholars();
-      renderLectures();
-      renderConferences();
-      renderTeachingAndService();
-
-      document.getElementById('current-year').textContent = new Date().getFullYear();
-
-      // Publication search & filter
-      document.getElementById('pub-search').addEventListener('input', (e) => {
-        pubSearchQuery = e.target.value;
-        renderPublications();
-      });
-
-      const pubFilterBtns = document.querySelectorAll('.pub-filter-btn');
-      pubFilterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activePubFilter = btn.getAttribute('data-pub-filter');
-          pubFilterBtns.forEach((b) => {
-            b.className =
-              'pub-filter-btn px-3 py-2 rounded-xl text-xs font-semibold transition-colors bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-gray-200 dark:border-slate-700 hover:border-navy dark:hover:border-amber-400';
-          });
-          btn.className =
-            'pub-filter-btn px-3 py-2 rounded-xl text-xs font-semibold transition-colors bg-navy text-white dark:bg-amber-500 dark:text-slate-950';
-          renderPublications();
-        });
-      });
-
-      document.getElementById('pub-reset-btn').addEventListener('click', () => {
-        pubSearchQuery = '';
-        document.getElementById('pub-search').value = '';
-        pubFilterBtns[0].click();
-      });
-
-      // Copy BibTeX delegation
-      document.getElementById('publications-list').addEventListener('click', (e) => {
-        const btn = e.target.closest('.copy-bibtex-btn');
-        if (!btn) return;
-        const id = Number(btn.getAttribute('data-bibtex-id'));
-        const pub = SITE_DATA.publications.find((p) => p.id === id);
-        if (pub) {
-          copyText(pub.bibtex, 'BibTeX citation copied!');
-        }
-      });
-
-      // Conference filter tabs
-      const confFilterBtns = document.querySelectorAll('.conf-filter-btn');
-      confFilterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeConfFilter = btn.getAttribute('data-conf-filter');
-          confFilterBtns.forEach((b) => {
-            b.className =
-              'conf-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-gray-200 dark:border-slate-700 hover:border-navy dark:hover:border-amber-400';
-          });
-          btn.className =
-            'conf-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors bg-navy text-white dark:bg-amber-500 dark:text-slate-950';
-          renderConferences();
-        });
-      });
-
-      // Theme toggle
-      document.getElementById('theme-toggle').addEventListener('click', () => {
-        const isDark = document.documentElement.classList.toggle('dark');
+    (function () {
+      // Helper: Show non-intrusive toast message
+      var toastTimer = null;
+      function showToast(msg) {
         try {
-          localStorage.setItem('theme', isDark ? 'dark' : 'light');
-        } catch (e) {}
-      });
+          var banner = document.getElementById('toast-banner');
+          if (!banner) return;
+          banner.textContent = msg;
+          banner.classList.add('show');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            banner.classList.remove('show');
+          }, 2400);
+        } catch (err) {}
+      }
 
-      // Mobile menu toggle
-      const mobileBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      mobileBtn.addEventListener('click', () => {
-        const hidden = mobileMenu.classList.toggle('hidden');
-        mobileBtn.setAttribute('aria-expanded', String(!hidden));
-      });
-      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.add('hidden');
-          mobileBtn.setAttribute('aria-expanded', 'false');
-        });
-      });
+      // Helper: Iframe-safe clipboard copy
+      function copyToClipboard(text, message) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(message || 'Copied to clipboard!');
+        } catch (err) {
+          showToast('Copy unavailable in this browser.');
+        }
+      }
 
-      // Active-section scroll highlighting
-      const sections = document.querySelectorAll('section[id]');
-      const navLinks = document.querySelectorAll('.nav-link');
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const id = entry.target.getAttribute('id');
-              navLinks.forEach((link) => {
-                if (link.getAttribute('data-nav') === id) {
-                  link.classList.add('border-amberaccent', 'text-navy', 'dark:border-amber-400', 'dark:text-amber-400');
-                  link.classList.remove('border-transparent');
-                } else {
-                  link.classList.remove('border-amberaccent', 'text-navy', 'dark:border-amber-400', 'dark:text-amber-400');
-                  link.classList.add('border-transparent');
-                }
-              });
+      // 1. Footer current year
+      try {
+        var yrEl = document.getElementById('footer-year');
+        if (yrEl) yrEl.textContent = String(new Date().getFullYear());
+      } catch (err) {}
+
+      // 2. Light / Dark Theme Toggle
+      try {
+        var themeBtn = document.getElementById('theme-toggle');
+        var themeIcon = document.getElementById('theme-icon');
+        var saved = localStorage.getItem('deheri-theme');
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          if (themeIcon) themeIcon.innerHTML = '&#9728;';
+        }
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+              document.documentElement.removeAttribute('data-theme');
+              if (themeIcon) themeIcon.innerHTML = '&#9790;';
+              try { localStorage.setItem('deheri-theme', 'light'); } catch (e) {}
+            } else {
+              document.documentElement.setAttribute('data-theme', 'dark');
+              if (themeIcon) themeIcon.innerHTML = '&#9728;';
+              try { localStorage.setItem('deheri-theme', 'dark'); } catch (e) {}
             }
           });
-        },
-        { rootMargin: '-25% 0px -65% 0px' }
-      );
-      sections.forEach((sec) => observer.observe(sec));
-    });
+        }
+      } catch (err) {}
+
+      // 3. Mobile Hamburger Menu Toggle
+      try {
+        var menuBtn = document.getElementById('mobile-menu-btn');
+        var drawer = document.getElementById('mobile-drawer');
+        if (menuBtn && drawer) {
+          menuBtn.addEventListener('click', function () {
+            var isOpen = drawer.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+          });
+          var links = drawer.querySelectorAll('a');
+          for (var i = 0; i < links.length; i++) {
+            links[i].addEventListener('click', function () {
+              drawer.classList.remove('open');
+              menuBtn.setAttribute('aria-expanded', 'false');
+            });
+          }
+        }
+      } catch (err) {}
+
+      // 4. Publications Live Search & Category Filter Pills
+      try {
+        var searchInput = document.getElementById('pub-search-input');
+        var filterBtns = document.querySelectorAll('.pub-filter');
+        var pubCards = document.querySelectorAll('.pub-card');
+        var pubCounter = document.getElementById('pub-counter');
+        var pubEmpty = document.getElementById('pub-empty');
+        var currentFilter = 'all';
+
+        function filterPublications() {
+          var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+          var visibleCount = 0;
+
+          for (var i = 0; i < pubCards.length; i++) {
+            var card = pubCards[i];
+            var tags = card.getAttribute('data-tags') || '';
+            var text = card.textContent.toLowerCase();
+            var matchesTag = currentFilter === 'all' || tags.indexOf(currentFilter) !== -1;
+            var matchesText = !q || text.indexOf(q) !== -1;
+
+            if (matchesTag && matchesText) {
+              card.classList.remove('hidden-item');
+              visibleCount++;
+            } else {
+              card.classList.add('hidden-item');
+            }
+          }
+
+          if (pubCounter) {
+            pubCounter.textContent = 'Showing ' + visibleCount + ' of ' + pubCards.length;
+          }
+          if (pubEmpty) {
+            if (visibleCount === 0) pubEmpty.classList.add('visible');
+            else pubEmpty.classList.remove('visible');
+          }
+        }
+
+        if (searchInput) {
+          searchInput.addEventListener('input', filterPublications);
+        }
+
+        for (var j = 0; j < filterBtns.length; j++) {
+          filterBtns[j].addEventListener('click', function () {
+            currentFilter = this.getAttribute('data-filter') || 'all';
+            for (var k = 0; k < filterBtns.length; k++) {
+              filterBtns[k].classList.remove('active');
+            }
+            this.classList.add('active');
+            filterPublications();
+          });
+        }
+      } catch (err) {}
+
+      // 5. Copy BibTeX Buttons
+      try {
+        var bibBtns = document.querySelectorAll('.copy-bibtex-btn');
+        for (var b = 0; b < bibBtns.length; b++) {
+          bibBtns[b].addEventListener('click', function () {
+            var bib = this.getAttribute('data-bibtex') || '';
+            copyToClipboard(bib, 'BibTeX citation copied!');
+          });
+        }
+      } catch (err) {}
+
+      // 6. Conferences & Workshops Filter Tabs
+      try {
+        var confBtns = document.querySelectorAll('.conf-filter');
+        var confCards = document.querySelectorAll('.conf-card');
+        for (var c = 0; c < confBtns.length; c++) {
+          confBtns[c].addEventListener('click', function () {
+            var chosen = this.getAttribute('data-conf-filter') || 'all';
+            for (var m = 0; m < confBtns.length; m++) {
+              confBtns[m].classList.remove('active');
+            }
+            this.classList.add('active');
+
+            for (var n = 0; n < confCards.length; n++) {
+              var cat = confCards[n].getAttribute('data-category') || '';
+              if (chosen === 'all' || cat === chosen) {
+                confCards[n].classList.remove('hidden-item');
+              } else {
+                confCards[n].classList.add('hidden-item');
+              }
+            }
+          });
+        }
+      } catch (err) {}
+
+      // 7. Copy Official Email Button
+      try {
+        var emailBtn = document.getElementById('copy-email-btn');
+        if (emailBtn) {
+          emailBtn.addEventListener('click', function () {
+            copyToClipboard('abdhut.deheri@curaj.ac.in', 'Copied abdhut.deheri@curaj.ac.in!');
+          });
+        }
+      } catch (err) {}
+    })();
   </script>
 </body>
 </html>
