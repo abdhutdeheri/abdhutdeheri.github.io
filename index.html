@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Abdhut Deheri | Assistant Professor of Economics, CURAJ</title>
+  <meta name="description" content="Academic website of Dr. Abdhut Deheri, Assistant Professor in the Department of Economics, School of Social Sciences, Central University of Rajasthan (CURAJ). Research in empirical macroeconomics, financial econometrics, oil price shocks, geopolitical risks, and inflation expectations." />
+
+  <!-- Google Fonts: Newsreader (Editorial Serif) & Plus Jakarta Sans (Clean UI Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            ivory: '#FBFBF9',
+            navy: {
+              DEFAULT: '#102A43',
+              light: '#243B53',
+              muted: '#334E68',
+            },
+            amberaccent: {
+              DEFAULT: '#B45309',
+              light: '#D97706',
+              soft: '#FEF3C7',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Prevent flash of incorrect theme on initial load -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    })();
+  </script>
+</head>
+
+<body class="bg-ivory text-navy-muted dark:bg-slate-950 dark:text-slate-300 font-sans antialiased selection:bg-amberaccent/15 selection:text-navy dark:selection:bg-amber-500/30 dark:selection:text-amber-100 transition-colors duration-200">
+
+  <!-- Toast Notification (Replaces alert() for copy feedback) -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-navy dark:bg-slate-800 text-white text-xs sm:text-sm font-medium shadow-lg border border-white/10"
+  >
+    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-ivory/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand / Name -->
+        <a href="#about" class="font-serif text-lg sm:text-xl font-semibold text-navy dark:text-white tracking-tight hover:opacity-80 transition-opacity">
+          Dr. Abdhut Deheri
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center space-x-6 text-sm font-medium text-slate-600 dark:text-slate-300" aria-label="Main Navigation">
+          <a href="#about" data-nav="about" class="nav-link py-1 border-b-2 border-transparent hover:text-navy dark:hover:text-amber-400 transition-colors">About</a>
+          <a href="#research" data-nav="research" class="nav-link py-1 border-b-2 border-transparent hover:text-navy dark:hover:text-amber-400 transition-colors">Research</a>
+          <a href="#scholars" data-nav="scholars" class="nav-link py-1 border-b-2 border-transparent hover:text-navy dark:hover:text-amber-400 transition-colors">PhD Scholars</a>
+          <a href="#talks" data-nav="talks" class="nav-link py-1 border-b-2 border-transparent hover:text-navy dark:hover:text-amber-400 transition-colors">Talks</a>
+          <a href="#conferences" data-nav="conferences" class="nav-link py-1 border-b-2 border-transparent hover:text-navy dark:hover:text-amber-400 transition-colors">Conferences</a>
+          <a href="#teaching" data-nav="teaching" class="nav-link py-1 border-b-2 border-transparent hover:text-navy dark:hover:text-amber-400 transition-colors">Teaching</a>
+          <a href="#contact" data-nav="contact" class="nav-link py-1 border-b-2 border-transparent hover:text-navy dark:hover:text-amber-400 transition-colors">Contact</a>
+
+          <!-- Desktop Theme Toggle -->
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle Light or Dark Mode"
+            title="Toggle Light / Dark Mode"
+            class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-amber-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          >
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5"></circle>
+              <path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+            </svg>
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+          </button>
+        </nav>
+
+        <!-- Mobile / Tablet Controls -->
+        <div class="flex lg:hidden items-center space-x-2">
+          <button
+            id="theme-toggle-mobile"
+            type="button"
+            aria-label="Toggle Light or Dark Mode"
+            class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-amber-300"
+          >
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5"></circle>
+              <path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+            </svg>
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Open Navigation Menu"
+            aria-expanded="false"
+            class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-navy dark:text-slate-200"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-2 pb-4 space-y-1 shadow-md">
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">About</a>
+      <a href="#research" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Research &amp; Publications</a>
+      <a href="#scholars" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">PhD Scholars</a>
+      <a href="#talks" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Lectures &amp; Talks</a>
+      <a href="#conferences" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Conferences &amp; Workshops</a>
+      <a href="#teaching" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Teaching &amp; Service</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Contact</a>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-20 sm:space-y-24">
+
+    <!-- ===================================================================== -->
+    <!-- 1. HERO / ABOUT SECTION                                               -->
+    <!-- ===================================================================== -->
+    <section id="about" class="scroll-mt-24">
+      <div class="p-6 sm:p-10 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-10">
+          <!-- Smart Profile Photo with Automatic Monogram Fallback -->
+          <div class="shrink-0">
+            <div class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden border-4 border-ivory dark:border-slate-800 shadow-md ring-1 ring-slate-200 dark:ring-slate-700 bg-gradient-to-br from-navy to-navy-light">
+              <!-- Automatically loads profile.jpg if uploaded to GitHub; falls back to "AD" monogram if not found -->
+              <img
+                id="profile-photo"
+                src="profile.jpg"
+                alt="Dr. Abdhut Deheri"
+                class="w-full h-full object-cover"
+                onerror="this.classList.add('hidden'); document.getElementById('profile-monogram').classList.remove('hidden');"
+              />
+              <div
+                id="profile-monogram"
+                class="hidden w-full h-full flex flex-col items-center justify-center text-white select-none"
+              >
+                <span class="font-serif text-4xl sm:text-5xl font-bold tracking-wider">AD</span>
+                <span class="mt-1 text-[10px] uppercase tracking-widest text-amber-300/90">Economics</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bio & Action Links -->
+          <div class="flex-1 text-center md:text-left">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-amberaccent/10 dark:bg-amber-500/15 text-amberaccent dark:text-amber-300 mb-3">
+              <span>Department of Economics</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>CURAJ</span>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-navy dark:text-white tracking-tight">
+              Dr. Abdhut Deheri
+            </h1>
+
+            <p class="mt-2.5 text-base sm:text-lg font-medium text-slate-700 dark:text-slate-200">
+              Assistant Professor, Department of Economics, School of Social Sciences
+            </p>
+            <p class="mt-0.5 text-sm sm:text-base text-slate-500 dark:text-slate-400">
+              Central University of Rajasthan, Bandarsindri, Ajmer, Rajasthan, India
+            </p>
+
+            <p class="mt-5 text-sm sm:text-base leading-relaxed text-navy-muted dark:text-slate-300 max-w-3xl">
+              My empirical research lies at the intersection of macroeconomics and financial econometrics, with a focus on the Indian economy. I investigate household inflation expectations, macroeconomic impacts of global oil price shocks, asymmetric long-run effects of geopolitical risks (GPRs) on investment using Multi-Threshold Non-linear ARDL (MTNARDL) models, remittance–finance dynamics, and inter-sectoral stock market volatility spillovers.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+              <!-- Download CV -->
+              <a
+                href="cv.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Upload cv.pdf to your GitHub repository root to enable this link"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-navy text-white hover:bg-navy-light dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400 transition-colors shadow-sm"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                Download CV
+              </a>
+
+              <!-- Google Scholar -->
+              <a
+                href="https://scholar.google.com/citations?user=hFIBzu0AAAAJ&hl=en"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-ivory dark:bg-slate-800 text-navy dark:text-slate-100 border border-slate-200 dark:border-slate-700 hover:border-amberaccent dark:hover:border-amber-400 transition-colors"
+              >
+                <svg class="w-4 h-4 text-amberaccent dark:text-amber-400" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z" />
+                </svg>
+                Google Scholar
+              </a>
+
+              <!-- CURAJ Profile -->
+              <a
+                href="https://www.curaj.ac.in/faculty/abdhut-deheri"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-ivory dark:bg-slate-800 text-navy dark:text-slate-100 border border-slate-200 dark:border-slate-700 hover:border-amberaccent dark:hover:border-amber-400 transition-colors"
+              >
+                <svg class="w-4 h-4 text-amberaccent dark:text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                </svg>
+                CURAJ Profile
+              </a>
+
+              <!-- Copy Email Button -->
+              <button
+                type="button"
+                onclick="handleCopyEmail()"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-ivory dark:bg-slate-800 text-navy dark:text-slate-100 border border-slate-200 dark:border-slate-700 hover:border-amberaccent dark:hover:border-amber-400 transition-colors"
+              >
+                <svg class="w-4 h-4 text-amberaccent dark:text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                Copy Email
+              </button>
+            </div>
+
+            <!-- Research Interest Pills -->
+            <div class="mt-7 pt-6 border-t border-slate-200/80 dark:border-slate-800">
+              <h2 class="text-[11px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-3">
+                Research Interests
+              </h2>
+              <div id="research-interests-container" class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+                <!-- Populated from SITE_DATA -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. RESEARCH & PUBLICATIONS SECTION                                    -->
+    <!-- ===================================================================== -->
+    <section id="research" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-amberaccent dark:text-amber-400">Scholarship</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-navy dark:text-white mt-1">
+            Research &amp; Publications
+          </h2>
+        </div>
+        <a
+          href="https://scholar.google.com/citations?user=hFIBzu0AAAAJ&hl=en"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-amberaccent dark:text-amber-400 hover:underline"
+        >
+          View Full List on Google Scholar
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="mt-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="relative flex-1 max-w-md">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="pub-search"
+            type="text"
+            placeholder="Search by title, topic, co-author, or journal..."
+            class="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-navy dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amberaccent/25 focus:border-amberaccent transition"
+          />
+        </div>
+
+        <div id="pub-filter-group" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter publications">
+          <button data-pub-filter="all" class="pub-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors bg-navy text-white dark:bg-amber-500 dark:text-slate-950">
+            All
+          </button>
+          <button data-pub-filter="article" class="pub-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-navy dark:hover:border-amber-400">
+            Journal Articles
+          </button>
+          <button data-pub-filter="working-paper" class="pub-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-navy dark:hover:border-amber-400">
+            Working Papers / Under Review
+          </button>
+        </div>
+      </div>
+
+      <div id="pub-count" class="mt-4 text-xs font-medium text-slate-500 dark:text-slate-400"></div>
+
+      <!-- Publications List -->
+      <div id="publications-list" class="mt-4 space-y-4">
+        <!-- Populated from SITE_DATA.publications -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="pub-empty-state" class="hidden mt-6 py-12 text-center rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/50 dark:bg-slate-900/40">
+        <p class="text-sm text-slate-500 dark:text-slate-400">No publications match your current search or filter.</p>
+        <button id="pub-reset-btn" type="button" class="mt-3 text-xs font-semibold text-amberaccent dark:text-amber-400 hover:underline">
+          Reset search and filters
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. CURRENT PhD SCHOLARS (NEW SECTION)                                 -->
+    <!-- ===================================================================== -->
+    <section id="scholars" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-amberaccent dark:text-amber-400">Mentorship</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-navy dark:text-white mt-1">
+            PhD Supervision &amp; Current Scholars
+          </h2>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          Edit scholar details in <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[11px]">SITE_DATA.phdScholars</code>
+        </p>
+      </div>
+
+      <div id="scholars-grid" class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Populated from SITE_DATA.phdScholars -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. LECTURES & TALKS DELIVERED (NEW SECTION)                           -->
+    <!-- ===================================================================== -->
+    <section id="talks" class="scroll-mt-24">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+        <p class="text-xs font-semibold uppercase tracking-widest text-amberaccent dark:text-amber-400">Outreach &amp; Pedagogy</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-navy dark:text-white mt-1">
+          Lectures &amp; Talks Delivered
+        </h2>
+      </div>
+
+      <ol id="talks-timeline" class="mt-8 relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 space-y-6">
+        <!-- Populated from SITE_DATA.talks -->
+      </ol>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. CONFERENCES & WORKSHOPS ATTENDED (NEW SECTION)                     -->
+    <!-- ===================================================================== -->
+    <section id="conferences" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-amberaccent dark:text-amber-400">Academic Engagement</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-navy dark:text-white mt-1">
+            Conferences &amp; Workshops Attended
+          </h2>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div id="conf-filter-group" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter conferences and workshops">
+          <button data-conf-filter="all" class="conf-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors bg-navy text-white dark:bg-amber-500 dark:text-slate-950">
+            All
+          </button>
+          <button data-conf-filter="conference" class="conf-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-navy dark:hover:border-amber-400">
+            Conferences
+          </button>
+          <button data-conf-filter="workshop" class="conf-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-navy dark:hover:border-amber-400">
+            Workshops &amp; FDPs
+          </button>
+        </div>
+      </div>
+
+      <div id="conferences-list" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated from SITE_DATA.conferences -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. TEACHING, ECONOMETRIC TOOLS & ACADEMIC SERVICE                     -->
+    <!-- ===================================================================== -->
+    <section id="teaching" class="scroll-mt-24">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+        <p class="text-xs font-semibold uppercase tracking-widest text-amberaccent dark:text-amber-400">Instruction &amp; Service</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-navy dark:text-white mt-1">
+          Teaching, Econometric Tools &amp; Academic Service
+        </h2>
+      </div>
+
+      <!-- Teaching Cards (UG & PG) -->
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Undergraduate Card -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="p-2.5 rounded-xl bg-navy/10 dark:bg-slate-800 text-navy dark:text-amber-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="font-serif text-lg font-semibold text-navy dark:text-white">Undergraduate</h3>
+              <p class="text-xs font-medium text-amberaccent dark:text-amber-400">Four-Year B.Sc. Economics</p>
+            </div>
+          </div>
+          <ul id="ug-courses-list" class="space-y-2.5 text-sm text-navy-muted dark:text-slate-300">
+            <!-- Populated from SITE_DATA.courses.undergraduate -->
+          </ul>
+        </div>
+
+        <!-- Postgraduate Card -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="p-2.5 rounded-xl bg-amberaccent/10 dark:bg-amber-500/15 text-amberaccent dark:text-amber-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="font-serif text-lg font-semibold text-navy dark:text-white">Postgraduate</h3>
+              <p class="text-xs font-medium text-amberaccent dark:text-amber-400">M.A. Economics</p>
+            </div>
+          </div>
+          <ul id="pg-courses-list" class="space-y-2.5 text-sm text-navy-muted dark:text-slate-300">
+            <!-- Populated from SITE_DATA.courses.postgraduate -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- Econometric & Statistical Software Strip -->
+      <div class="mt-6 p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="font-serif text-lg font-semibold text-navy dark:text-white">
+              Econometric &amp; Statistical Software
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Tools used in empirical time-series modeling, nonlinear cointegration, and classroom instruction.
+            </p>
+          </div>
+          <div id="software-strip" class="flex flex-wrap items-center gap-2">
+            <!-- Populated from SITE_DATA.software -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Academic Service & Peer Review -->
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+          <h3 class="font-serif text-lg font-semibold text-navy dark:text-white mb-3">
+            Peer Review Service
+          </h3>
+          <p class="text-xs font-semibold uppercase tracking-wider text-amberaccent dark:text-amber-400 mb-3">
+            Ad-hoc Referee for International Journals
+          </p>
+          <ul id="reviewer-list" class="space-y-2.5 text-sm text-navy-muted dark:text-slate-300">
+            <!-- Populated from SITE_DATA.academicService.reviewer -->
+          </ul>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+          <h3 class="font-serif text-lg font-semibold text-navy dark:text-white mb-3">
+            Examination &amp; Academic Roles
+          </h3>
+          <p class="text-xs font-semibold uppercase tracking-wider text-amberaccent dark:text-amber-400 mb-3">
+            External Examiner &amp; Advisory Duties
+          </p>
+          <ul id="examiner-list" class="space-y-3 text-sm text-navy-muted dark:text-slate-300">
+            <!-- Populated from SITE_DATA.academicService.examiner -->
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. CONTACT SECTION                                                    -->
+    <!-- ===================================================================== -->
+    <section id="contact" class="scroll-mt-24">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+        <p class="text-xs font-semibold uppercase tracking-widest text-amberaccent dark:text-amber-400">Get in Touch</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-navy dark:text-white mt-1">
+          Contact
+        </h2>
+      </div>
+
+      <div class="mt-6 p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Institutional Address -->
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-3">
+            Institutional Address
+          </h3>
+          <address class="not-italic text-sm sm:text-base leading-relaxed text-navy-muted dark:text-slate-300">
+            <strong class="font-semibold text-navy dark:text-white block">Dr. Abdhut Deheri</strong>
+            Department of Economics, School of Social Sciences<br />
+            Central University of Rajasthan<br />
+            NH-8, Bandarsindri, Kishangarh<br />
+            Ajmer, Rajasthan – 305817, India
+          </address>
+        </div>
+
+        <!-- Direct Contact & Official Links -->
+        <div class="flex flex-col justify-between gap-5">
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-3">
+              Email &amp; Academic Profiles
+            </h3>
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                href="mailto:abdhut.deheri@curaj.ac.in"
+                class="text-sm sm:text-base font-semibold text-navy dark:text-amber-300 hover:underline"
+              >
+                abdhut.deheri@curaj.ac.in
+              </a>
+              <button
+                type="button"
+                onclick="handleCopyEmail()"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-ivory dark:bg-slate-800 text-navy dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-amberaccent dark:hover:border-amber-400 transition-colors"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                Copy Email
+              </button>
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center gap-4 text-xs sm:text-sm font-medium">
+              <a href="https://scholar.google.com/citations?user=hFIBzu0AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="text-amberaccent dark:text-amber-400 hover:underline">
+                Google Scholar &nearr;
+              </a>
+              <a href="https://www.curaj.ac.in/faculty/abdhut-deheri" target="_blank" rel="noopener noreferrer" class="text-amberaccent dark:text-amber-400 hover:underline">
+                CURAJ Faculty Page &nearr;
+              </a>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Prospective PhD students, co-authors, and conference organizers are welcome to reach out via email.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-950 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <p>&copy; <span id="current-year"></span> Dr. Abdhut Deheri. All rights reserved.</p>
+      <p>Central University of Rajasthan &middot; Hosted on GitHub Pages</p>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- BEGINNER-FRIENDLY SITE DATA & INTERACTIVE SCRIPTS                       -->
+  <!-- ======================================================================= -->
+  <script>
+    /**
+     * =========================================================================
+     * SITE_DATA: EDIT YOUR WEBSITE CONTENT HERE!
+     * =========================================================================
+     * You do NOT need to touch the HTML above to update your publications,
+     * PhD scholars, talks, conferences, or courses. Simply edit the text
+     * inside the quotation marks below and commit your changes on GitHub.
+     */
+    const SITE_DATA = {
+      email: 'abdhut.deheri@curaj.ac.in',
+
+      // 1. RESEARCH INTERESTS (Displayed as pills in the Hero section)
+      researchInterests: [
+        'Empirical Macroeconomics',
+        'Financial Econometrics',
+        'Household Inflation Expectations',
+        'Oil Price Shocks',
+        'Geopolitical Risks (MTNARDL)',
+        'Remittances & Growth',
+        'Stock Market Volatility Spillovers'
+      ],
+
+      // 2. PUBLICATIONS
+      // Tip: Paste exact DOIs or URLs from Google Scholar into the `link` field.
+      // Set `type` to either 'article' or 'working-paper'.
+      publications: [
+        {
+          id: 1,
+          year: 2026,
+          type: 'article',
+          authors: 'Abdhut Deheri & Stefy Carmel',
+          title: 'On the asymmetric effects of geopolitical risks on investment in India: Evidence from Multi-Threshold Non-linear ARDL (MTNARDL) models',
+          journal: 'Journal of Financial Economic Policy',
+          details: '1–27',
+          badges: ['ABDC-B', 'SSCI', 'Scopus Q2'],
+          link: 'https://doi.org/10.1108/JFEP-10-2025-0463',
+          linkLabel: 'DOI',
+          bibtex: `@article{deheri2026geopolitical,
+  author  = {Deheri, Abdhut and Carmel, Stefy},
+  title   = {On the asymmetric effects of geopolitical risks on investment in India},
+  journal = {Journal of Financial Economic Policy},
+  year    = {2026},
+  pages   = {1--27},
+  doi     = {10.1108/JFEP-10-2025-0463}
+}`
+        },
+        {
+          id: 2,
+          year: 2026,
+          type: 'article',
+          authors: 'Abdhut Deheri & S. Ketharinath',
+          title: 'Is the relationship between remittances and financial development in India nonlinear?',
+          journal: 'Economic Change and Restructuring',
+          details: '59(4), 96',
+          badges: ['Scopus', 'Springer'],
+          link: '', // Paste DOI URL from Google Scholar here
+          linkLabel: 'DOI',
+          bibtex: `@article{deheri2026remittances,
+  author  = {Deheri, Abdhut and Ketharinath, S.},
+  title   = {Is the relationship between remittances and financial development in India nonlinear?},
+  journal = {Economic Change and Restructuring},
+  year    = {2026},
+  volume  = {59},
+  number  = {4},
+  pages   = {96}
+}`
+        },
+        {
+          id: 3,
+          year: 2025,
+          type: 'article',
+          authors: 'Abdhut Deheri',
+          title: 'The Nexus Between Inflation and Inflation Uncertainty in India: Evidence From CPI Data',
+          journal: 'Asian Economics Letters',
+          details: '6(2)',
+          badges: ['Macroeconomics'],
+          link: 'https://doi.org/10.46557/001c.74558',
+          linkLabel: 'DOI',
+          bibtex: `@article{deheri2025inflation,
+  author  = {Deheri, Abdhut},
+  title   = {The Nexus Between Inflation and Inflation Uncertainty in India: Evidence From CPI Data},
+  journal = {Asian Economics Letters},
+  year    = {2025},
+  volume  = {6},
+  number  = {2},
+  doi     = {10.46557/001c.74558}
+}`
+        },
+        {
+          id: 4,
+          year: 2024,
+          type: 'article',
+          authors: 'Abdhut Deheri & Stefy Carmel',
+          title: 'Do fluctuations in global crude oil prices have an asymmetric effect on oil product pricing in India?',
+          journal: 'Economic Change and Restructuring',
+          details: '57(1), 17',
+          badges: ['Energy Economics', 'Springer'],
+          link: '', // Paste DOI URL from Google Scholar here
+          linkLabel: 'DOI',
+          bibtex: `@article{deheri2024crudeoil,
+  author  = {Deheri, Abdhut and Carmel, Stefy},
+  title   = {Do fluctuations in global crude oil prices have an asymmetric effect on oil product pricing in India?},
+  journal = {Economic Change and Restructuring},
+  year    = {2024},
+  volume  = {57},
+  number  = {1},
+  pages   = {17}
+}`
+        },
+        {
+          id: 5,
+          year: 2023,
+          type: 'article',
+          authors: 'Abdhut Deheri & M. Ramachandran',
+          title: 'Does Indian economy asymmetrically respond to oil price shocks?',
+          journal: 'The Journal of Economic Asymmetries',
+          details: '27, e00299',
+          badges: ['Elsevier', 'ABDC-B', 'Scopus Q1'],
+          link: 'https://doi.org/10.1016/j.jeca.2023.e00299',
+          linkLabel: 'DOI',
+          bibtex: `@article{deheri2023oilshocks,
+  author  = {Deheri, Abdhut and Ramachandran, M.},
+  title   = {Does Indian economy asymmetrically respond to oil price shocks?},
+  journal = {The Journal of Economic Asymmetries},
+  year    = {2023},
+  volume  = {27},
+  pages   = {e00299},
+  doi     = {10.1016/j.jeca.2023.e00299}
+}`
+        },
+        {
+          id: 6,
+          year: 2026,
+          type: 'working-paper',
+          authors: 'Abdhut Deheri',
+          title: 'Household Inflation Expectations and Inter-Sectoral Stock Market Volatility Spillovers in India',
+          journal: 'Working Paper / Under Review',
+          details: 'Manuscript in preparation / under peer review',
+          badges: ['Working Paper'],
+          link: '',
+          linkLabel: 'Preprint',
+          bibtex: `@unpublished{deheri2026spillovers,
+  author = {Deheri, Abdhut},
+  title  = {Household Inflation Expectations and Inter-Sectoral Stock Market Volatility Spillovers in India},
+  note   = {Working Paper / Under Review},
+  year   = {2026}
+}`
+        }
+      ],
+
+      // 3. CURRENT PhD SCHOLARS
+      // Replace the template names, years, topics, and tags with your actual PhD scholars.
+      phdScholars: [
+        {
+          name: '[Scholar Name 1 — Edit in SITE_DATA]',
+          initials: 'S1',
+          status: 'Ongoing PhD',
+          enrollmentYear: 'Enrolled: 2024',
+          topic: 'Macroeconomic Uncertainty, Geopolitical Risks, and Private Investment Dynamics in India',
+          tags: ['Macroeconomics', 'Time-Series Econometrics']
+        },
+        {
+          name: '[Scholar Name 2 — Edit in SITE_DATA]',
+          initials: 'S2',
+          status: 'Ongoing PhD',
+          enrollmentYear: 'Enrolled: 2025',
+          topic: 'Household Inflation Expectations and Monetary Policy Transmission in Emerging Markets',
+          tags: ['Monetary Economics', 'Inflation Expectations']
+        },
+        {
+          name: '[Scholar Name 3 — Edit in SITE_DATA]',
+          initials: 'S3',
+          status: 'Ongoing PhD',
+          enrollmentYear: 'Enrolled: 2025',
+          topic: 'Inter-Sectoral Volatility Spillovers and Energy Price Shocks in Indian Financial Markets',
+          tags: ['Financial Econometrics', 'Energy Economics']
+        }
+      ],
+
+      // 4. LECTURES & TALKS DELIVERED
+      // Add new talks to the top of this list. Categories: 'FDP Lecture', 'Invited Talk', 'Guest Lecture'.
+      talks: [
+        {
+          date: 'September 2026',
+          category: 'FDP Lecture',
+          title: 'The Process of Research',
+          details: '3-Hour Invited Lecture for Faculty Members & PhD Scholars',
+          venue: 'Faculty Development Programme (FDP)'
+        },
+        {
+          date: '[Month Year — Edit in SITE_DATA]',
+          category: 'Invited Talk',
+          title: '[Invited Talk Title — e.g., Applied Time-Series Econometrics Using EViews & R]',
+          details: '[Audience / Session Details — e.g., Special Lecture for M.A. & PhD Scholars]',
+          venue: '[Host Institution / Department]'
+        },
+        {
+          date: '[Month Year — Edit in SITE_DATA]',
+          category: 'Guest Lecture',
+          title: '[Guest Lecture Title — e.g., Nonlinear ARDL Models in Empirical Macroeconomics]',
+          details: '[Audience / Session Details — e.g., Keynote / Resource Person]',
+          venue: '[Host University / Research Institute]'
+        }
+      ],
+
+      // 5. CONFERENCES & WORKSHOPS ATTENDED
+      // Set `category` to either 'conference' or 'workshop'.
+      conferences: [
+        {
+          date: 'March 2026',
+          category: 'conference',
+          title: 'Emerging Trends in Economics and Finance Conference',
+          venue: 'BITS Pilani, Goa Campus',
+          role: 'Paper Presenter'
+        },
+        {
+          date: 'February 2026',
+          category: 'conference',
+          title: '60th Annual Conference of The Indian Econometric Society (TIES)',
+          venue: 'Shivaji University, Kolhapur',
+          role: 'Participant / Presenter'
+        },
+        {
+          date: 'December 2025',
+          category: 'conference',
+          title: 'Emerging Market Finance and Trade Conference',
+          venue: 'IIT Bombay, Mumbai',
+          role: 'Participant'
+        },
+        {
+          date: 'March 2025',
+          category: 'conference',
+          title: '59th Annual Conference of The Indian Econometric Society (TIES)',
+          venue: 'Banaras Hindu University (BHU), Varanasi',
+          role: 'Participant'
+        },
+        {
+          date: '[Month Year — Edit in SITE_DATA]',
+          category: 'workshop',
+          title: '[Workshop / FDP Title — e.g., National Workshop on Panel Data & Nonlinear Econometrics]',
+          venue: '[Host Institution / Online]',
+          role: 'Participant'
+        }
+      ],
+
+      // 6. TEACHING COURSES
+      courses: {
+        undergraduate: [
+          { code: '4.5ECO61', name: 'Introduction to Mathematics in Economics I' },
+          { code: 'ECO311', name: 'Principles of Macroeconomics' },
+          { code: 'EC2003', name: 'Basic Econometrics' },
+          { code: '', name: 'Statistics' }
+        ],
+        postgraduate: [
+          { code: '', name: 'Applied Econometrics' },
+          { code: '', name: 'Public Finance' },
+          { code: '', name: 'Development Economics' }
+        ]
+      },
+
+      // 7. ECONOMETRIC & STATISTICAL SOFTWARE
+      software: ['EViews', 'Stata', 'R', 'SPSS', 'MATLAB', 'RATS'],
+
+      // 8. ACADEMIC SERVICE & PEER REVIEW
+      academicService: {
+        reviewer: [
+          'Journal of Financial Economic Policy',
+          'Economic Change and Restructuring',
+          'International Journal of Emerging Markets',
+          'Development and Sustainability in Economics and Finance'
+        ],
+        examiner: [
+          {
+            role: 'External Examiner — M.A./M.Sc. Dissertation Viva Voce',
+            institution: 'Madras School of Economics, Chennai',
+            date: 'May 2026'
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // UTILITY: IFRAME-SAFE CLIPBOARD COPY & TOAST NOTIFICATION
+    // =========================================================================
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function copyToClipboard(text) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function handleCopyEmail() {
+      copyToClipboard(SITE_DATA.email);
+      showToast(`Copied ${SITE_DATA.email}`);
+    }
+
+    // =========================================================================
+    // RENDER: RESEARCH INTERESTS
+    // =========================================================================
+    function renderInterests() {
+      const container = document.getElementById('research-interests-container');
+      container.innerHTML = SITE_DATA.researchInterests
+        .map(
+          (item) => `
+          <span class="px-3 py-1 rounded-full text-xs font-medium bg-ivory dark:bg-slate-800 text-navy-muted dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+            ${item}
+          </span>`
+        )
+        .join('');
+    }
+
+    // =========================================================================
+    // RENDER: PUBLICATIONS (WITH LIVE SEARCH & FILTER)
+    // =========================================================================
+    let activePubFilter = 'all';
+    let pubSearchQuery = '';
+
+    function formatAuthors(str) {
+      return str.replace(
+        /(Abdhut Deheri)/g,
+        '<strong class="font-semibold text-navy dark:text-white">$1</strong>'
+      );
+    }
+
+    function renderPublications() {
+      const listEl = document.getElementById('publications-list');
+      const countEl = document.getElementById('pub-count');
+      const emptyEl = document.getElementById('pub-empty-state');
+      const q = pubSearchQuery.trim().toLowerCase();
+
+      const filtered = SITE_DATA.publications.filter((pub) => {
+        const matchesFilter = activePubFilter === 'all' || pub.type === activePubFilter;
+        const matchesSearch =
+          !q ||
+          pub.title.toLowerCase().includes(q) ||
+          pub.authors.toLowerCase().includes(q) ||
+          pub.journal.toLowerCase().includes(q) ||
+          String(pub.year).includes(q);
+        return matchesFilter && matchesSearch;
+      });
+
+      countEl.textContent = `Showing ${filtered.length} of ${SITE_DATA.publications.length} entries`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      listEl.innerHTML = filtered
+        .map((pub) => {
+          const badgesHtml = pub.badges
+            .map((badge) => {
+              const isWP = badge.toLowerCase().includes('working');
+              const cls = isWP
+                ? 'bg-amberaccent/10 dark:bg-amber-500/20 text-amberaccent dark:text-amber-300 border-amberaccent/20 dark:border-amber-500/30'
+                : 'bg-ivory dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+              return `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium border ${cls}">${badge}</span>`;
+            })
+            .join('');
+
+          const linkBtn = pub.link
+            ? `<a href="${pub.link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-navy dark:text-amber-300 bg-navy/5 dark:bg-amber-500/10 border border-navy/15 dark:border-amber-500/25 hover:bg-navy hover:text-white dark:hover:bg-amber-500 dark:hover:text-slate-950 transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+                ${pub.linkLabel || 'Link'}
+              </a>`
+            : '';
+
+          return `
+            <article class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-amberaccent/40 dark:hover:border-slate-700 shadow-sm transition-all">
+              <div class="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-5">
+                <div class="shrink-0">
+                  <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-navy text-white dark:bg-slate-800 dark:text-amber-300 tracking-wide">
+                    ${pub.year}
+                  </span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h3 class="font-serif text-base sm:text-lg font-semibold text-navy dark:text-white leading-snug">
+                    ${pub.title}
+                  </h3>
+                  <p class="mt-1.5 text-sm text-navy-muted dark:text-slate-300">
+                    ${formatAuthors(pub.authors)}
+                  </p>
+                  <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    <span class="italic text-navy dark:text-slate-200">${pub.journal}</span>${pub.details ? `, ${pub.details}` : ''}.
+                  </p>
+                  <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-1.5">${badgesHtml}</div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      ${linkBtn}
+                      <button
+                        type="button"
+                        data-bibtex-id="${pub.id}"
+                        class="copy-bibtex-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 bg-ivory dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-navy dark:hover:border-amber-400 transition-colors"
+                      >
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                        Copy BibTeX
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>`;
+        })
+        .join('');
+    }
+
+    // =========================================================================
+    // RENDER: CURRENT PhD SCHOLARS
+    // =========================================================================
+    function renderScholars() {
+      const grid = document.getElementById('scholars-grid');
+      grid.innerHTML = SITE_DATA.phdScholars
+        .map(
+          (scholar) => `
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col justify-between hover:border-amberaccent/40 dark:hover:border-slate-700 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div class="w-11 h-11 rounded-full bg-navy/10 dark:bg-slate-800 text-navy dark:text-amber-300 font-serif font-bold text-sm flex items-center justify-center border border-navy/15 dark:border-slate-700">
+                  ${scholar.initials}
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/25">
+                  ${scholar.status}
+                </span>
+              </div>
+              <h3 class="font-serif text-lg font-semibold text-navy dark:text-white leading-snug">
+                ${scholar.name}
+              </h3>
+              <p class="mt-1 text-xs font-medium text-amberaccent dark:text-amber-400">
+                ${scholar.enrollmentYear}
+              </p>
+              <p class="mt-3 text-sm leading-relaxed text-navy-muted dark:text-slate-300">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-1">Working Thesis Topic</span>
+                ${scholar.topic}
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
+              ${scholar.tags
+                .map(
+                  (tag) =>
+                    `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-ivory dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">${tag}</span>`
+                )
+                .join('')}
+            </div>
+          </div>`
+        )
+        .join('');
+    }
+
+    // =========================================================================
+    // RENDER: LECTURES & TALKS DELIVERED
+    // =========================================================================
+    function renderTalks() {
+      const timeline = document.getElementById('talks-timeline');
+      timeline.innerHTML = SITE_DATA.talks
+        .map(
+          (talk) => `
+          <li class="ml-6">
+            <span class="absolute -left-[9px] mt-1.5 w-4 h-4 rounded-full bg-amberaccent dark:bg-amber-400 ring-4 ring-ivory dark:ring-slate-950"></span>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-amberaccent/10 dark:bg-amber-500/15 text-amberaccent dark:text-amber-300">
+                  ${talk.category}
+                </span>
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  ${talk.date}
+                </span>
+              </div>
+              <h3 class="font-serif text-base sm:text-lg font-semibold text-navy dark:text-white">
+                ${talk.title}
+              </h3>
+              <p class="mt-1 text-sm text-navy-muted dark:text-slate-300">
+                ${talk.details}
+              </p>
+              <p class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+                ${talk.venue}
+              </p>
+            </div>
+          </li>`
+        )
+        .join('');
+    }
+
+    // =========================================================================
+    // RENDER: CONFERENCES & WORKSHOPS ATTENDED
+    // =========================================================================
+    let activeConfFilter = 'all';
+
+    function renderConferences() {
+      const list = document.getElementById('conferences-list');
+      const filtered = SITE_DATA.conferences.filter(
+        (item) => activeConfFilter === 'all' || item.category === activeConfFilter
+      );
+
+      list.innerHTML = filtered
+        .map((item) => {
+          const isWorkshop = item.category === 'workshop';
+          const badgeClass = isWorkshop
+            ? 'bg-amberaccent/10 dark:bg-amber-500/15 text-amberaccent dark:text-amber-300'
+            : 'bg-navy/10 dark:bg-slate-800 text-navy dark:text-slate-200';
+          const badgeLabel = isWorkshop ? 'Workshop / FDP' : 'Conference';
+
+          return `
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold ${badgeClass}">
+                    ${badgeLabel}
+                  </span>
+                  <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    ${item.date}
+                  </span>
+                </div>
+                <h3 class="font-serif text-base font-semibold text-navy dark:text-white leading-snug">
+                  ${item.title}
+                </h3>
+                <p class="mt-1.5 text-sm text-navy-muted dark:text-slate-300">
+                  ${item.venue}
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                <span class="text-slate-400 dark:text-slate-500 uppercase tracking-wider font-semibold">Role</span>
+                <span class="font-semibold text-amberaccent dark:text-amber-400">${item.role}</span>
+              </div>
+            </div>`;
+        })
+        .join('');
+    }
+
+    // =========================================================================
+    // RENDER: TEACHING, SOFTWARE & ACADEMIC SERVICE
+    // =========================================================================
+    function renderTeachingAndService() {
+      const renderCourseList = (courses, targetId) => {
+        document.getElementById(targetId).innerHTML = courses
+          .map(
+            (c) => `
+            <li class="flex items-start gap-2.5">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-amberaccent dark:bg-amber-400 shrink-0"></span>
+              <span>
+                ${c.code ? `<span class="font-mono text-xs font-semibold text-navy dark:text-amber-300 mr-1.5">[${c.code}]</span>` : ''}
+                ${c.name}
+              </span>
+            </li>`
+          )
+          .join('');
+      };
+
+      renderCourseList(SITE_DATA.courses.undergraduate, 'ug-courses-list');
+      renderCourseList(SITE_DATA.courses.postgraduate, 'pg-courses-list');
+
+      document.getElementById('software-strip').innerHTML = SITE_DATA.software
+        .map(
+          (tool) => `
+          <span class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-ivory dark:bg-slate-800 text-navy dark:text-slate-100 border border-slate-200 dark:border-slate-700">
+            ${tool}
+          </span>`
+        )
+        .join('');
+
+      document.getElementById('reviewer-list').innerHTML = SITE_DATA.academicService.reviewer
+        .map(
+          (journal) => `
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 text-amberaccent dark:text-amber-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span class="italic">${journal}</span>
+          </li>`
+        )
+        .join('');
+
+      document.getElementById('examiner-list').innerHTML = SITE_DATA.academicService.examiner
+        .map(
+          (item) => `
+          <li class="p-3.5 rounded-xl bg-ivory dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70">
+            <div class="font-semibold text-navy dark:text-white">${item.role}</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">${item.institution} &middot; ${item.date}</div>
+          </li>`
+        )
+        .join('');
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initial renders
+      renderInterests();
+      renderPublications();
+      renderScholars();
+      renderTalks();
+      renderConferences();
+      renderTeachingAndService();
+
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+
+      // Publication search & filter
+      document.getElementById('pub-search').addEventListener('input', (e) => {
+        pubSearchQuery = e.target.value;
+        renderPublications();
+      });
+
+      const pubFilterBtns = document.querySelectorAll('.pub-filter-btn');
+      pubFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activePubFilter = btn.getAttribute('data-pub-filter');
+          pubFilterBtns.forEach((b) => {
+            b.className =
+              'pub-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-navy dark:hover:border-amber-400';
+          });
+          btn.className =
+            'pub-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors bg-navy text-white dark:bg-amber-500 dark:text-slate-950';
+          renderPublications();
+        });
+      });
+
+      document.getElementById('pub-reset-btn').addEventListener('click', () => {
+        pubSearchQuery = '';
+        document.getElementById('pub-search').value = '';
+        pubFilterBtns[0].click();
+      });
+
+      // Copy BibTeX delegation
+      document.getElementById('publications-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('.copy-bibtex-btn');
+        if (!btn) return;
+        const id = Number(btn.getAttribute('data-bibtex-id'));
+        const pub = SITE_DATA.publications.find((p) => p.id === id);
+        if (pub) {
+          copyToClipboard(pub.bibtex);
+          showToast('BibTeX citation copied!');
+        }
+      });
+
+      // Conference filter tabs
+      const confFilterBtns = document.querySelectorAll('.conf-filter-btn');
+      confFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeConfFilter = btn.getAttribute('data-conf-filter');
+          confFilterBtns.forEach((b) => {
+            b.className =
+              'conf-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-navy dark:hover:border-amber-400';
+          });
+          btn.className =
+            'conf-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors bg-navy text-white dark:bg-amber-500 dark:text-slate-950';
+          renderConferences();
+        });
+      });
+
+      // Theme toggle
+      function toggleTheme() {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      }
+      document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+      document.getElementById('theme-toggle-mobile').addEventListener('click', toggleTheme);
+
+      // Mobile menu toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => {
+        const hidden = mobileMenu.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', String(!hidden));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Active-section scroll highlighting
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach((link) => {
+                if (link.getAttribute('data-nav') === id) {
+                  link.classList.add('border-amberaccent', 'text-navy', 'dark:border-amber-400', 'dark:text-amber-400');
+                  link.classList.remove('border-transparent');
+                } else {
+                  link.classList.remove('border-amberaccent', 'text-navy', 'dark:border-amber-400', 'dark:text-amber-400');
+                  link.classList.add('border-transparent');
+                }
+              });
+            }
+          });
+        },
+        { rootMargin: '-25% 0px -65% 0px' }
+      );
+      sections.forEach((sec) => observer.observe(sec));
+    });
+  </script>
+</body>
+</html>
